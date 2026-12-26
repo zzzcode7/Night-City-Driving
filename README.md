@@ -1,12 +1,30 @@
 # 夜城驾驶 · Night City Driving
 
-**v2.5.0** · 50 款车型 · 8 张地图 · 6 种驾驶模式
+**v2.5.1** · 50 款车型 · 8 张地图 · 6 种驾驶模式
 
 ![夜城驾驶车库](assets/garage.png)
 
 从一辆原厂 Polo 开始，改好动力和刹车，再带它去跑 400 米直线赛。也可以关闭车流，在夜色里慢慢熟悉路线。
 
-[下载 v2.5.0](https://github.com/zzzcode7/Night-City-Driving/releases/tag/v2.5.0) · [更新日志](CHANGELOG.md)
+[下载 v2.5.1](https://github.com/zzzcode7/Night-City-Driving/releases/tag/v2.5.1) · [更新日志](CHANGELOG.md)
+
+## v2.5.1 · 液态版与毛玻璃版
+
+两版的车型、地图、驾驶模式和存档格式一致。按文件名中的英文选择版本：
+
+- **Frosted · 毛玻璃版（默认）**：用静态高光和半透明材质替代实时折射，适合手机和出现卡顿的电脑。
+- **Liquid · 液态版**：保留 Glisse 实时折射，适合喜欢动态玻璃效果的玩家。
+
+两版都缓存小地图路线坐标，精简远处道路绘制，并限制手机画布像素和车库帧率。驾驶帧率仍可在设置中选择。
+
+| 平台 | 毛玻璃版 | 液态版 |
+| --- | --- | --- |
+| Android | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.apk) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.apk) |
+| Windows 轻量版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Lite.exe) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Lite.exe) |
+| Windows 便携版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Win64.zip) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Win64.zip) |
+| 离线网页 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.html) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.html) |
+
+Android 两版使用相同包名和签名，安装另一版会覆盖当前版本，不能同时安装。切换前建议在设置中导出存档。Windows 便携版请完整解压后运行 NightCityDriving.exe。
 
 ## 开始驾驶
 
@@ -54,4 +72,5 @@
 游戏主体为单文件 HTML、Canvas 和 JavaScript，无需安装依赖即可运行网页版。[更新日志](CHANGELOG.md) · [打包源码说明](packaging/README.md)
 
 反馈问题时请在 Issues 中附上设备、系统版本、游戏模式、车型及复现步骤。车辆性能为游戏调校值。第三方品牌、标识和运行时归各自权利人所有。本项目暂未指定开源许可证。
+
 

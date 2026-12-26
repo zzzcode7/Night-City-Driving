@@ -1,5 +1,23 @@
 # 夜城驾驶更新日志
 
+## v2.5.1 · 液态版与毛玻璃版
+
+两版的车型、地图、驾驶模式和存档格式一致。按文件名中的英文选择版本：
+
+- **Frosted · 毛玻璃版（默认）**：用静态高光和半透明材质替代实时折射，适合手机和出现卡顿的电脑。
+- **Liquid · 液态版**：保留 Glisse 实时折射，适合喜欢动态玻璃效果的玩家。
+
+两版都缓存小地图路线坐标，精简远处道路绘制，并限制手机画布像素和车库帧率。驾驶帧率仍可在设置中选择。
+
+| 平台 | 毛玻璃版 | 液态版 |
+| --- | --- | --- |
+| Android | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.apk) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.apk) |
+| Windows 轻量版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Lite.exe) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Lite.exe) |
+| Windows 便携版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Win64.zip) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Win64.zip) |
+| 离线网页 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.html) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.html) |
+
+Android 两版使用相同包名和签名，安装另一版会覆盖当前版本，不能同时安装。切换前建议在设置中导出存档。Windows 便携版请完整解压后运行 NightCityDriving.exe。
+
 ## 夜城驾驶 Night City Driving v2.5.0 · 霓虹之夜
 
 相比 v2.1.1，车库从 **33 款增至 50 款**，地图从 **4 张增至 8 张**。推荐先选一辆熟悉的车，按 P 切到引擎盖视角，跑完一场再用半速回看最后一个弯。
@@ -38,4 +56,5 @@
 - Apex Night City 更名为 Night City Driving，加入完美起步、自定义圈数、直线赛与高速车流挑战。
 - 调整 AI 过弯抖动、加速平衡和窗口缩放后的车辆位置，优化车辆绘制缓存。
 - 加入大众 Polo 与途安 L，重新绘制车身比例、尾灯及车尾细节。
+
 
