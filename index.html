@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05060d">
-<title>夜城驾驶 Night City Driving 2.5.1 · 毛玻璃版</title>
+<title>夜城驾驶 Night City Driving 3.0.0 · 城市生涯</title>
 <script>
 (function(){
  const meta=document.querySelector('meta[name=viewport]'),original=meta.content;
@@ -22,13 +22,13 @@
 <style>
 @layer controls,game;
 @layer controls {
-.lg-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;border:1px solid #ffffff38;border-radius:24px;color:#fafafa;background:linear-gradient(165deg,#ffffff35,#ffffff12 48%,#ffffff1f),#12131b96;box-shadow:inset 0 1px #ffffff30,inset 0 -1px #ffffff18;cursor:pointer;touch-action:manipulation;transition:opacity .1s}
-.lg-button:is(.mode-btn,.trans-btn,#roadTools button){height:28px}
-.lg-button:is(.btn,#startBtn){height:40px}
-.lg-button:is(.on,.active,.chosen,[aria-pressed=true]){background:linear-gradient(#ffffff50,#ffffff24),#30323e;border-color:#fffd}
-.lg-button[data-variant=filled]{background:linear-gradient(#fff,#d9d9e0);color:#19191d}
-.lg-button:active{opacity:.72}
-.lg-button:disabled{opacity:.45}
+.game-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;border:1px solid #435267;border-radius:8px;color:#f4f7fa;background:#192335;cursor:pointer;touch-action:manipulation}
+.game-button:is(.mode-btn,.trans-btn,#roadTools button){height:28px}
+.game-button:is(.btn,#startBtn){height:40px}
+.game-button:is(.on,.active,.chosen,[aria-pressed=true]){background:#145961;border-color:#76e9db}
+.game-button[data-variant=filled]{background:#83f3de;color:#101822}
+.game-button:active{opacity:.72}
+.game-button:disabled{opacity:.45}
 }
 @layer game {
 /* ============ FOUNDATION ============ */
@@ -914,102 +914,7 @@ body.in-race #optsBtn{display:none}
 body.replaying .topbar,body.replaying #raceUi,body.replaying .touch-controls,body.replaying #nitroOverlay{display:none!important}
 @media(max-width:620px){#replayBar{gap:4px;flex-wrap:wrap}#replayBar output{width:100%;text-align:center}#replayBar button{padding:8px}#resultScreen .overlay-actions .btn{font-size:11px;padding-inline:4px}}
 @media(min-width:961px) and (max-height:800px){#menu .hero-title h1{font-size:min(9vh,74px)}}
-/* Liquid glass — a shared surface for both static and generated controls. */
-:where(#app button,#app select){
-  --glass-fill:linear-gradient(155deg,#414144bd,#19191cca 66%,#303033bd);
-  --glass-edge:#c1e1ff40;
-  --glass-glow:#4acaff12;
-  --glass-ink:#f0f7ff;
-  --glass-radius:18px;
-  --glass-sheen:.15;
-  --glass-rim:inset 0 1px 0 #ffffff63,inset 1px 0 1px #deedff25,
-    inset -1px -1px 1px #c5e6ff38,inset 0 -3px 7px #040b1e33;
-}
-#app :is(button,select):not(.lg-button,.livery,#colors button){
-  border:1px solid var(--glass-edge);
-  border-radius:var(--glass-radius);
-  color:var(--glass-ink);
-  background:
-    radial-gradient(ellipse 72% 105% at var(--shine-x,22%) -24%,rgb(255 255 255 / var(--glass-sheen)),transparent 89%),
-    radial-gradient(ellipse 73% 75% at 81% 128%,#ffffff26,transparent),
-    linear-gradient(168deg,#ffffff1c,transparent 42%,#030e260c 64%,#ffffff09),
-    var(--glass-fill);
-  box-shadow:var(--glass-rim),0 4px 10px #01061136,0 2px 16px var(--glass-glow);
-  -webkit-backdrop-filter:blur(12px) saturate(155%);
-  backdrop-filter:blur(12px) saturate(155%);
-  transition:box-shadow .18s,border-color .18s,transform .16s,filter .18s;
-}
-#app :is(button,select):not(.lg-button,.livery,#colors button):focus-visible{outline:2px solid #a1f8ff;outline-offset:3px}
-#app select option{background:#112137;color:#effaff}
-#app :is(button,select):disabled{opacity:.52;cursor:default}
-#app #menu .mode-btn{--glass-radius:10px;--glass-fill:linear-gradient(150deg,#344359aa,#152139ad)}
-#app #modePick{border-radius:15px;background:#07112299;border:1px solid #aacfff24}
-#app #menu .car-card{--glass-radius:15px;--glass-fill:linear-gradient(150deg,#353538bd,#141417d9);--glass-sheen:.09}
-#app #menu .car-card .meta small,#app #menu .car-card .num{color:#b7cce0}
-#app #menu .nav-arrow{--glass-radius:16px}
-#app #menu .track-switch{--glass-radius:14px}
-#app #menu .track-switch :is(span,em){color:#c1d7ec}
-#app #menu .track-switch :is(b,i){color:#87f9ff}
-#app #gridBtn,#app #highwayBtn{--glass-ink:#9ff7ff}
-#app #clubBtn,#app #menu .frenzy{--glass-ink:#ffce99}
-#app :is(#menu,#roadTools,#club,.top-actions) :is(button.on,button.chosen,button[aria-pressed=true]){
-  --glass-edge:#92fbffb3;--glass-ink:#e5ffff;--glass-glow:#00eaff38;
-  --glass-fill:linear-gradient(140deg,#369caac9,#15516fdf 60%,#2b789bcc);
-}
-#app #menu .car-card.on{--glass-edge:#ffffffc0;--glass-fill:linear-gradient(150deg,#75757890,#29292ce6)}
-#app #modePick .frenzy.on{--glass-fill:linear-gradient(150deg,#c46343cc,#712447ee);--glass-edge:#ffac84;--glass-ink:#fff4ed;--glass-glow:#ff6a4d42}
-#app :is(#startBtn,#saveGrid,#applyMods,#applyOpts,#modify,#movieExit,.btn.primary){
-  --glass-fill:linear-gradient(115deg,#49dbe9ea,#89f4e2e0 62%,#b0ffd8ed);
-  --glass-edge:#d1ffffef;--glass-ink:#032633;--glass-glow:#34e7f535;--glass-sheen:.65;
-  --glass-rim:inset 0 2px 2px #ffffffba,inset 1px 0 2px #fff9,inset 0 -3px 6px #02678855;
-  font-weight:700;
-}
-#app #startBtn{clip-path:none;--glass-radius:22px}
-#app #startBtn small{opacity:.83}
-#app #modify{--glass-radius:10px}
-#app #colors button,#app button.livery{
-  border-radius:50%;box-shadow:inset 0 2px 2px #ffffffa6,inset 0 -3px 4px #0006,0 2px 4px #0005;
-}
-#app #colors button.chosen,#app button.livery.on{outline:2px solid #eaffff;outline-offset:2px}
-#app #colors button{position:relative}
-#app :is(#colors button,button.livery)::after{
-  content:"";position:absolute;inset:6% 17% 54%;border-radius:50%;
-  background:linear-gradient(#fff9,#fff0);pointer-events:none;
-}
-/* Keep scrolling car cards and live driving controls off the blur compositor. */
-#app #menu .car-card,body.in-race #app :is(.icon-btn,.touch-btn,#roadTools button,#replayBar button){
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-}
-#app #raceUi .touch-btn{--glass-radius:50%;--glass-sheen:.27}
-#app #raceUi .touch-shift{--glass-radius:14px}
-#app #raceUi .touch-nitro{--glass-ink:#9bfaff;--glass-edge:#83eeff91}
-#app #raceUi .touch-smoke{--glass-ink:#ffcd97;--glass-edge:#ffc79991}
-#app #raceUi :is(.touch-gas,.touch-brake){
-  --glass-radius:22px;--glass-edge:#8affd6af;--glass-ink:#a1ffdf;
-  --glass-fill:linear-gradient(145deg,#266458cc,#09212fd9 75%,#1c7164cc);
-}
-#app #raceUi .touch-brake{
-  --glass-fill:linear-gradient(145deg,#883e51ce,#311728df 75%,#8c3c47ca);
-  --glass-edge:#ff9890b8;--glass-ink:#ffb1aa;
-}
-#app #raceUi :is(.touch-gas,.touch-brake)::before{
-  background:repeating-linear-gradient(0deg,#06121c91 0 5px,#e1f4ff66 5px 7px,transparent 7px 13px);
-}
-@media(hover:hover){
-  #app :is(button,select):not(.lg-button,.livery,#colors button):enabled:hover{
-    border-color:#e2ffffbf;filter:brightness(1.13);
-    box-shadow:var(--glass-rim),0 0 15px #89f3ff29,0 4px 10px #0004;
-  }
-}
-#app button:not(.lg-button,.livery,#colors button):is(:active,.active){
-  box-shadow:inset 0 3px 9px #0005,inset 0 -1px 1px #fff8,0 0 15px var(--glass-glow);
-  filter:brightness(1.2);transform:scale(.96);
-}
-@media(prefers-reduced-motion:reduce){
-  #app :is(button,select):not(.lg-button,.livery,#colors button){transition:none}
-  #app #startBtn::before{display:none}
 
-}
 @media (orientation:landscape) and (max-height:590px){
  #menu .hero-title{top:16vh;left:2vw;max-width:25vw}
  #menu .hero-title h1{font-size:clamp(26px,10vh,54px);margin:4px 0}
@@ -1027,9 +932,9 @@ body.replaying .topbar,body.replaying #raceUi,body.replaying .touch-controls,bod
  #menu .garage{position:absolute;bottom:2vh;left:2vw;right:2vw;margin:0}
  #menu .mode-btn{letter-spacing:0}
 }
-#app .lg-button.on{outline:1px solid #ffffffaf;outline-offset:-1px}
-/* Native controls use a static glass surface. */
-#app button.lg-button:not(#colors button,.livery){
+#app .game-button.on{outline:1px solid #ffffffaf;outline-offset:-1px}
+
+#app button.game-button:not(#colors button,.livery){
  background:revert-layer;border:revert-layer;box-shadow:revert-layer;color:revert-layer;
  backdrop-filter:revert-layer;-webkit-backdrop-filter:revert-layer;filter:revert-layer;
  border-radius:revert-layer;height:revert-layer;min-height:0;clip-path:none;
@@ -1040,18 +945,151 @@ body.replaying .topbar,body.replaying #raceUi,body.replaying .touch-controls,bod
 
 #app #startBtn::before{display:none}
 #app #startBtn{gap:3px;overflow:visible}
-#app button.lg-button:is(.icon-btn,.mode-btn,.trans-btn,.nav-arrow){padding-inline:2px;gap:2px}
+#app button.game-button:is(.icon-btn,.mode-btn,.trans-btn,.nav-arrow){padding-inline:2px;gap:2px}
 #app .top-actions :is(#gridBtn,#clubBtn){font-size:10.5px;font-weight:500;letter-spacing:0;padding-inline:10px}
 @media(max-width:960px){#app .top-actions :is(#gridBtn,#clubBtn){font-size:10px;padding-inline:7px}}
-#app button.lg-button[data-variant="filled"]:not(#colors button){color:#19191d}
-#app button.lg-button:focus-visible{outline:2px solid #a7ffff;outline-offset:2px}
+#app button.game-button[data-variant="filled"]:not(#colors button){color:#19191d}
+#app button.game-button:focus-visible{outline:2px solid #a7ffff;outline-offset:2px}
 }
 body #app :is(button,select),body.in-race #app *{
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
 }
+#app #taxiStart{width:auto;padding:0 10px;font-size:11px;white-space:nowrap;color:#ffda72;border-color:#ffd65a88}
+body.in-race #taxiStart{display:none}
+body.on-duty #progressLabel{font-size:clamp(11px,1.2vw,15px);font-weight:700;letter-spacing:0;color:#ffdc79;white-space:nowrap}
+body.on-duty .lap-big b{font-size:clamp(13px,1.55vw,20px);white-space:nowrap}
+body.life-mode :is(#gridBtn,#clubBtn,#modePick,.hero-record,.hero-sub,.hero-badges){display:none!important}
+#app .life-strip{display:none}
+body.life-mode #app .life-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 12px;color:#ffda72;border:1px solid #ffda7244;border-radius:12px;background:#241f19d9;font-size:12px}
+body.life-mode #menu .hero-title h1 span{color:#ffda72;text-shadow:0 0 30px #ffbe4240}
+body.life-mode #app #startBtn{background:linear-gradient(125deg,#ffe5a3,#ffc858);color:#24190a}
+#dispatch{position:fixed;left:24px;top:27%;z-index:42;pointer-events:auto;color:#f4f7fe;width:218px;padding:12px;border:3px solid #525969;box-shadow:0 8px 26px #0008,inset 0 0 0 2px #070912;background:linear-gradient(150deg,#283443,#111621 48%);border-radius:25px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#dispatch[hidden],#dispatch [hidden]{display:none!important}
+#dispatch header,#dispatch footer,#dispatch .quote{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#dispatch header{font-size:10px;color:#ffdb84;font-weight:700}
+#dispatch header::before{content:"";width:42px;height:9px;border-radius:8px;background:#06080d;order:1}
+#app #dispatch button{min-width:0;height:34px;font-size:12px;padding:0 10px;flex:1;white-space:nowrap}
+#app #dispatch #foldPhone{order:2;flex:none;height:26px;padding:0 8px;font-size:11px}
+#dispatch .quote{margin:10px 0 8px;color:#bec8da;font-size:11px}
+#phoneFare{font-size:22px;color:#ffdc80}
+#dispatch .stop{padding:5px 0;display:flex;gap:10px;align-items:center}
+#dispatch .stop span{font-size:10px;color:#ffdb84}
+#dispatch .stop:last-of-type span{color:#77f4d9}
+#phoneGuide{margin:8px 0 12px;border-top:1px solid #ffffff1c;padding-top:8px;font-size:12px;color:#e4edf7}
+#app #dispatch #takeFare{color:#151418;background:#ffda72;font-weight:700}
+#dispatch.folded{width:auto;max-width:40vw;padding:4px 7px 4px 10px;border-width:1px;border-radius:20px;background:#111621ee}
+#dispatch.folded :is(header::before,.phone-body){display:none}
+#dispatch.folded header{font-size:12px}
+body.touch-mode #dispatch:not(.folded){top:24%;transform:none;max-height:40vh;overflow:auto;overscroll-behavior:contain}
+#dispatch:not(.folded) header:has([aria-expanded=true]){gap:4px}
+#dispatch:not(.folded) #phoneStatus{max-width:105px;line-height:1.3}
+body.on-duty .pos-block{gap:9px}
+@media(max-height:620px),(max-width:920px){
+ #dispatch{top:50%;left:12px;transform:translateY(-50%);width:185px;padding:9px 11px;font-size:12px;border-radius:20px}
+ #dispatch .quote,#phoneGuide{margin:4px 0}
+ #dispatch .stop{padding:2px 0}
+ #dispatch.folded{top:35%;left:8px;transform:none}
+}
+@media(max-width:740px){#app #taxiStart{font-size:10px;padding-inline:6px}.topbar .top-meta,.topbar .logo-text{display:none}}
+#fleetShop{margin:auto;width:min(440px,93vw);max-height:90vh;overflow:auto;color:#faf6ed;border:1px solid #ffffff36;background:#131924;border-radius:22px;padding:20px}
+#fleetShop::backdrop{background:#030610bf}
+#fleetShop header,#fleetShop .part{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fleetShop h2{font-size:19px}
+#fleetShop p{color:#c2cbd9;font-size:12px;line-height:1.6;margin:6px 0}
+#fleetShop .part{border-top:1px solid #ffffff1c;padding:12px 0;font-size:14px}
+#app #fleetShop button{padding:0 14px;white-space:nowrap}
+#app #fleetShop .part button{background:#ffda79;color:#191509;min-width:100px}
+#fleetShop #shopCash,#fleetShop #shopNote{color:#ffdb84}
+#app .life-price{position:absolute;top:3px;right:4px;padding:2px 5px;border-radius:6px;font-size:10px;color:#ffdf91;background:#090e19de}
+body.life-mode #app #modify{padding:0 10px;color:#24190a;background:#ffdc89;font-size:12px}
+body.life-mode .livery-row .livery,body.life-mode .livery-row>span{display:none}
+#app #assistStatus{position:absolute;right:16px;top:22%;padding:5px 10px;background:#0c111ee6;color:#99f7dc;border-radius:12px;font-size:12px}
+#app #assistStatus.alert{color:#fff;background:#ad3025}
+#app #assistStatus:empty,#app #roadTools button[hidden]{display:none}
+@media(max-height:520px){#app #assistStatus{top:20%;font-size:10px}}
+#cabNav{margin:6px 0;color:#8dffdf;font-size:12px}
+#cabNav canvas{display:block;width:100%;height:64px;border-radius:9px;margin-bottom:4px}
+body.touch-mode #dispatch:has(#cabNav:not([hidden])) .quote{display:none}
+body.touch-mode #cabNav canvas{height:clamp(32px,8vh,50px)}
+body.touch-mode #dispatch:has(#cabNav:not([hidden])) #phoneGuide{font-size:11px;padding-top:3px;margin:0}
+#dispatch.folded #cabNav{display:none}
+#cityLight{position:absolute;left:50%;transform:translateX(-50%);top:24%;background:#071121ec;border:1px solid currentColor;border-radius:14px;padding:5px 12px;font-weight:700;font-size:13px;white-space:nowrap}
+#cityLight:empty{display:none}
+#app #turnPick{position:absolute;right:12px;top:42%;pointer-events:auto;display:flex;gap:4px}
+#app #turnPick[hidden],#roadTools.expanded~#turnPick{display:none!important}
+#app #turnPick button{color:white;background:#101b2ee8;min-width:38px;font-size:16px}
+#app #turnPick button.on{color:#092229;background:#88ffe0}
+.life-actions,#routeSetup,#cityGuide{display:none}
+#rotateGate[open]{position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;border:0;outline:0;color:white;background:transparent;touch-action:none;text-align:center}
+#rotateGate::backdrop{background:rgba(51,54,59,.84);backdrop-filter:blur(6px)}
+#rotateGate h2{font-size:22px;margin:10px 0 0}
+#rotateGate p{font-size:14px;color:#e1e5e9;margin:0}
+#rotateGate g{transform-origin:60px 60px;animation:phoneTurn 2.5s ease-in-out infinite}
+@keyframes phoneTurn{0%,15%{transform:rotate(0)}55%,86%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){#rotateGate g{animation:none;transform:rotate(90deg)}}
+#curbScene:not([hidden]){position:fixed;inset:0;z-index:60;display:grid;place-items:center;pointer-events:none;background:#0206139e}
+#curbView{width:min(92vw,145vh,830px);height:auto;border-radius:18px;box-shadow:0 18px 70px #0009,0 0 0 1px #8ccfff42}
+body.life-mode #app :is(.launch-hint,#trackSwitch,.minimap){display:none}
+body.life-mode #app .life-actions,#shopTabs{display:flex;gap:5px;width:100%}
+body.life-mode #app #routeSetup{display:inline-flex}
+body.life-mode #app .launch{gap:6px}
+body.life-mode #app .life-strip{padding:6px 10px}
+#app :is(.life-actions,#shopTabs) button{font-size:12px;padding:0 5px;flex:auto;white-space:nowrap}
+#app #shopTabs .on,#app #planGo{color:#191a23;background:#ffda79}
+#app #fleetShop,#cityPlanner{width:min(540px,95vw);margin:auto;max-height:94vh;overflow:auto;background:#121824;color:#f7f8fc;border:1px solid #546476;border-radius:20px;padding:16px}
+#cityPlanner::backdrop{background:#020814c9}
+#cityPlanner header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#cityPlanner select{width:49%;padding:9px 4px;color:white;background:#253041;border-radius:9px;border:1px solid #395067}
+#cityPlanner select:disabled{opacity:.45}
+#planMap{display:block;width:100%;height:min(40vh,246px);margin:12px auto;cursor:pointer;border-radius:12px}
+#planInfo{font-size:13px;color:#acdedb;margin-bottom:10px}
+#planInfo,#turnHint{white-space:pre-line;line-height:1.5}
+#app #cityGuide{border-radius:10px;bottom:2%;text-align:center;background:#0c1626;line-height:1.45;padding:6px 12px}
+#nextAction{font-size:clamp(12px,1.6vw,17px)}
+#afterAction:not(:empty){display:block;color:#e1ebf8;font-size:clamp(10px,1.25vw,13px)}
+@media(max-height:500px){#app #cityGuide{padding:3px 6px;bottom:1%}}
+#app #planGo{width:100%}
+#app #planBack{padding:0 14px}
+#shopParts{max-height:calc(90vh - 190px);overflow:auto;margin-top:10px;overscroll-behavior:contain}
+#shopParts .part p{white-space:pre-line}
+#shopParts .part>div:last-child{display:flex;flex-direction:column;gap:5px}
+#app #shopParts .part button+button{background:#263244;color:#eceff4}
+#app #fleetShop #shopTabs button{padding:0 7px}
+#app #shopNote{margin:8px 0 0;min-height:20px}
+#app #dispatch #phonePlan{width:100%;margin:5px 0;font-size:11px;color:#ffdf91}
+#rideCard[hidden],#rideList:empty{display:none}
+#rideList{font-size:11px;color:#cfd6e8;margin-bottom:5px}
+body.touch-mode #app #dispatch #rideCard .quote{display:flex}
+body.on-duty #cityGuide{display:block;position:absolute;bottom:5%;left:50%;transform:translateX(-50%);font-size:13px;color:#88ffe0;border:1px solid #83ecd54a;background:#081423ec;padding:7px 14px;border-radius:20px;white-space:nowrap}
+body.on-duty #turnPick button:disabled{opacity:.28}
+#app #turnPick button.suggested{box-shadow:inset 0 -4px #ffcb65}
+#app #turnPick button{min-height:40px}
+body.touch-mode #dispatch:not(.folded){width:238px;max-height:42vh;top:22%;padding:8px 12px}
+body.touch-mode #dispatch .stop{display:inline-flex;font-size:11px;gap:3px;margin-right:5px}
+body.touch-mode #dispatch .quote{margin:0}
+body.touch-mode #dispatch #phoneGuide{margin:4px 0;padding:3px 0}
+body.touch-mode #dispatch #phoneFare{font-size:16px}
+@media(max-height:530px){
+ #app #cityPlanner{padding:10px}
+ #planMap{height:34vh;margin:6px auto}
+ #cityPlanner header{margin-bottom:4px}
+ #shopParts{max-height:calc(94vh - 155px)}
+ body.life-mode #app .life-strip{display:none}
+ body.life-mode #app .life-actions{gap:3px}
+ #app .life-actions button{font-size:10px}
+}
+
 </style>
 </head>
 <body data-theme="dark">
+<dialog id="rotateGate" aria-labelledby="rotateTitle">
+  <svg viewBox="0 0 120 120" width="112" height="112" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path stroke="#85ffe0" d="M12 53Q15 20 48 12m-12-5 12 5-6 12M108 67Q105 100 72 108m12 5-12-5 6-12"/>
+    <g stroke="white"><rect x="39" y="22" width="42" height="76" rx="8" fill="#30353b"/><path d="M54 90h12M57 30h6" stroke-width="3"/></g>
+  </svg>
+  <h2 id="rotateTitle">请将手机横过来</h2>
+  <p>切换到横屏后即可继续游戏</p>
+</dialog>
 <div id="app">
   <canvas id="gameCanvas" aria-label="赛车游戏画面"></canvas>
   <div class="grain"></div>
@@ -1065,7 +1103,7 @@ body #app :is(button,select),body.in-race #app *{
       <span class="logo-text">NIGHT CITY<em>DRIVING</em></span>
     </div>
     <div class="top-meta"><i class="live-dot"></i> <span id="topGp">NIGHT CITY GP</span> <span>·</span> <b id="topTrack">雾港环线</b></div>
-    <div class="top-actions"><button class="icon-btn" id="gridBtn">对手设置</button>
+    <div class="top-actions"><button class="icon-btn" id="taxiStart" aria-pressed="false">切换到夜城人生</button><button class="icon-btn" id="gridBtn">对手设置</button>
       <button class="icon-btn" id="clubBtn">车手中心</button>
       <button class="icon-btn" id="optsBtn" title="游戏设置" aria-label="游戏设置">⚙</button>
       <button class="icon-btn" id="helpBtn" title="新手教程 (H)" aria-label="打开新手教程">?</button>
@@ -1082,7 +1120,7 @@ body #app :is(button,select),body.in-race #app *{
 
   <main class="screen menu" id="menu">
     <div class="hero-title">
-      <p class="eyebrow">2.5.1 / 毛玻璃版</p>
+      <p class="eyebrow">3.0.0 / 城市生涯</p>
       <h1>夜城<br><span>驾驶</span></h1>
       <p class="hero-sub"><b id="profile25">夜城车手</b><br><span id="mileage25"></span></p>
       <div class="hero-badges"><span id="lapBadge">3 圈决胜</span><span id="trafficBadge">1V1 – 1V5</span><span id="rosterSize">50 款车型</span><span>8 张地图</span></div>
@@ -1134,6 +1172,8 @@ body #app :is(button,select),body.in-race #app *{
         <button class="nav-arrow" id="nextCar" aria-label="下一辆车">›</button>
       </div>
       <div class="launch">
+        <div class="life-actions"><button id="myFleet">我的车库</button><button data-page="new">新车</button><button id="marketOpen">二手车</button><button id="lifeMode">出车方式</button></div>
+        <div class="life-strip"><b id="lifeMoney"></b><span id="lifeOrders"></span></div>
         <div class="mode-pick" id="modePick">
           <span>模式</span>
           <button class="mode-btn" data-opp="1">1v1</button>
@@ -1147,7 +1187,7 @@ body #app :is(button,select),body.in-race #app *{
           <button type="button" class="mode-btn" id="freeBtn" data-free="1" title="自由驾驶 · 无终点" aria-label="自由驾驶">自由</button>
         </div>
         <div class="setting-row">
-          <button class="trans-btn" id="transBtn">波箱 · AUTO</button>
+          <button id="routeSetup" class="trans-btn">目的地</button><button class="trans-btn" id="transBtn">波箱 · AUTO</button>
           <button class="trans-btn season-btn" id="seasonBtn">季节 · 春季</button>
           <select class="trans-btn hidden" id="dragDistance" aria-label="直线赛距离"><option value="400">400 m</option><option value="800">800 m</option><option value="1000">1000 m</option></select>
           <select class="trans-btn hidden" id="trafficSelect" aria-label="高速公路方向与车流密度">
@@ -1163,13 +1203,39 @@ body #app :is(button,select),body.in-race #app *{
     </div>
   </main>
 
+  <dialog id="cityPlanner" aria-label="出车方式与目的地">
+  <header><strong>夜城导航</strong><button id="planBack">返回</button></header>
+  <select id="driveStyle" aria-label="出车方式"><option value="0">自由驾驶 · 不派单</option><option value="1">网约车 · 平台派单</option><option value="2">顺风车 · 顺路拼车</option></select>
+  <select id="cityDestination" aria-label="目的地"></select>
+  <canvas id="planMap" width="480" height="240" aria-label="点选地图路口"></canvas>
+  <p id="planInfo"></p><button id="planGo">确认路线</button>
+  </dialog>
+  <dialog id="fleetShop" aria-labelledby="shopTitle">
+    <header><h2 id="shopTitle"></h2><button id="shopClose">返回</button></header>
+    <p id="shopCash"></p><nav id="shopTabs"><button data-page="garage">我的车库</button><button data-page="new">新车</button><button data-page="used">二手车</button><button data-page="service">维修与辅助</button></nav><div id="shopParts"></div><p id="shopNote" role="status"></p>
+  </dialog>
   <section class="race-ui hidden" id="raceUi">
+    <output id="assistStatus"></output>
+    <aside id="dispatch" hidden aria-label="夜城人生接单手机">
+      <header><span id="phoneStatus">夜城出行</span><button id="foldPhone" aria-expanded="true" aria-controls="phoneBody">收起</button></header>
+      <div class="phone-body" id="phoneBody">
+        <button id="phonePlan">导航设置</button><div id="rideCard"><div class="quote"><strong id="phoneFare"></strong><span id="phoneTrip"></span></div>
+        <div class="stop"><span>上车</span><b id="phoneFrom"></b></div>
+        <div class="stop"><span>送至</span><b id="phoneTo"></b></div>
+        </div><div id="cabNav" hidden><canvas width="360" height="128" aria-label="路口导航示意图"></canvas><b id="turnHint"></b></div>
+        <p id="phoneGuide"></p>
+        <p id="rideList"></p><footer id="phoneActions"><button id="skipFare">拒绝</button><button id="takeFare">接单</button></footer>
+      </div>
+    </aside>
     <canvas id="rearView" width="480" height="96" hidden></canvas>
     <div id="roadTools">
       <button id="toolToggle">车控</button><button data-aux="KeyL">近光</button><button data-aux="KeyB">鸣笛</button>
       <button data-aux="KeyQ">◀ 左</button><button data-aux="KeyJ">双闪</button><button data-aux="KeyC">右 ▶</button>
       <button data-aux="KeyI">后视镜</button><button data-aux="KeyP">视角</button>
+      <button id="cruiseControl" hidden>定速巡航</button>
     </div>
+    <div id="cityGuide"><strong id="nextAction"></strong><small id="afterAction"></small></div><div id="cityLight"></div>
+    <div id="turnPick" hidden><button aria-label="左转" data-turn="3">←</button><button aria-label="直行" data-turn="0">↑</button><button aria-label="右转" data-turn="1">→</button><button aria-label="掉头" data-turn="2">↩</button></div>
     <div class="race-top">
       <div class="hud-block lap-block">
         <div class="lap-big"><b id="lapNow">1</b><em>/<span id="lapTotal">3</span></em></div>
@@ -1245,6 +1311,9 @@ body #app :is(button,select),body.in-race #app *{
     </div>
   </section>
 
+  <div id="curbScene" hidden>
+    <canvas id="curbView" width="1536" height="768" aria-label="乘客上下车"></canvas>
+  </div>
   <div class="overlay hidden" id="pauseScreen">
     <div class="overlay-card">
       <div class="overlay-kicker">Race Control</div>
@@ -1253,7 +1322,8 @@ body #app :is(button,select),body.in-race #app *{
       <div class="pause-controls">
         <div id="pauseSteer"><span>转向</span><b>← → / A D</b></div>
         <div><span>加速</span><b>↑ / W</b></div>
-        <div><span>刹车</span><b>↓ / S</b></div>
+        <div><span>刹车</span><b>↓ / T</b></div>
+        <div><span>倒车</span><b>S</b></div>
         <div><span>氮气</span><b>SPACE</b></div>
         <div id="pauseSmoke"><span>尾气</span><b>E</b></div>
         <div id="pauseGear"><span>降挡 / 升挡</span><b>Z / X</b></div>
@@ -1305,7 +1375,12 @@ body #app :is(button,select),body.in-race #app *{
       <div class="tutorial-top">
         <div>
           <div class="tutorial-kicker">玩法说明 · QUICK START</div>
-          <h2 id="tutorialTitle">夜城驾驶 Night City Driving 2.5.1 · 毛玻璃版</h2>
+          <h2 id="tutorialTitle">夜城驾驶 Night City Driving 3.0.0 · 夜班试玩</h2>
+          <p class="tut-p"><b>城市路网</b>　点「出车方式」选择自由驾驶、网约车或顺风车，在地图上点选目的地。途中打开手机「导航设置」或按 Shift+V 切换。顺风车最多同时接三组乘客。车行内可购车、卖车、置换及维修，每辆车单独保存。</p>
+          <p class="tut-p"><b>路口选路</b>　点击路口箭头，或用 Q / C 预选左转、右转，U 掉头。也可以在停止线前 18 米内按住方向键或转动方向盘选路。金色标记是导航建议，绿色是当前选择。</p>
+          <p class="tut-p"><b>夜城人生</b>　车库顶部切换模式，选家用车出车。在手机上接单或拒绝（键盘 1 接单、2 拒绝、N 展开或收起）。黄色接客、青色送达，靠右停稳 1.5 秒。暂停可返回车库。</p>
+          <p class="tut-p"><b>城市运营</b>　白色 Polo 免费，其他车辆购买后可反复换用。运营限速 100 km/h。点「驾驶辅助」可为当前车安装前车预警、AEB 自动紧急制动和定速巡航。车速达到 20 km/h 后按 K 或点「车控 → 定速巡航」，踩刹车取消。靠站请自行减速停车。</p>
+          <p class="tut-p"><b>路口导航</b>　手机显示建议方向。越过停止线前点右侧箭头选路，或按 Q / C 打左右转向灯，再按一次取消。默认直行，走错会重新规划。圆形红灯亮时，右转须先让行被放行的车辆和行人。闯红灯扣 ¥50，主动撞车扣 ¥30，余额最低为零。巡航不会识别红灯，请自行刹车。</p>
           <p class="tutorial-lead">车库有 50 款车、8 张地图。全程夜间驾驶。右上角设置可调整画质和帧率，驾驶中点「车控」可切换视角、灯光、鸣笛和后视镜。初次驾驶建议选「自由」和「无车流」，保留自动挡，点「进入赛道」或按 <kbd>Enter</kbd> 发车。比赛中按 <kbd>H</kbd> 或点右上角「?」可暂停并查看指南。</p>
         </div>
         <button class="tutorial-x" id="tutorialClose" aria-label="关闭教程">×</button>
@@ -1329,7 +1404,8 @@ body #app :is(button,select),body.in-race #app *{
           <p class="tut-p">高速追尾后请变道绕行。迎面碰撞会停车，转向让开后重新加速。</p>
           <div class="tut-row"><span>车灯 / 鸣笛 / 后视镜</span><b>L / B / I</b></div><div class="tut-row"><span>左灯 / 右灯 / 双闪</span><b>Q / C / J</b></div><div class="tut-row"><span>重新发车 / 全屏</span><b>R / F</b></div>
           <div class="tut-row"><span>加速</span><b>W 或 ↑</b></div>
-          <div class="tut-row"><span>刹车</span><b>S 或 ↓</b></div>
+          <div class="tut-row"><span>刹车</span><b>T 或 ↓</b></div>
+          <div class="tut-row"><span>倒车（停稳后按住）</span><b>S</b></div>
           <div class="tut-row"><span>左右转向</span><b>A / D 或 ← / →</b></div>
           <div class="tut-row"><span>氮气加速</span><b>按住空格</b></div>
           <div class="tut-row"><span>尾气（对战竞速）</span><b>E</b></div>
@@ -1390,14 +1466,14 @@ body #app :is(button,select),body.in-race #app *{
 </div>
 <script>
 // Decorate native controls once, without a live backdrop or per-frame layout reads.
-function mountGlass(root){
- for(const b of root.querySelectorAll('button:not(.lg-button,.touch-btn,.car-card,.livery,#colors button)')){
-  b.classList.add('lg-button');
+function setupButtons(root){
+ for(const b of root.querySelectorAll('button:not(.game-button,.touch-btn,.car-card,.livery,#colors button)')){
+  b.classList.add('game-button');
   if(b.matches('#startBtn,#applyOpts,#saveGrid,#applyMods,#modify,.primary')) b.dataset.variant='filled';
   if(b.title&&!b.hasAttribute('aria-label')) b.setAttribute('aria-label',b.title);
  }
 }
-mountGlass(document.getElementById('app'));
+setupButtons(document.getElementById('app'));
 </script>
 <script>
 (() => {
@@ -1831,7 +1907,8 @@ let tutorialOpen = false;
 
 let W = window.innerWidth;
 let H = window.innerHeight;
-const optionDefaults={quality:1,fps:60,volume:100,engine:100,effects:100,steering:100,returnSpeed:100};
+const mobileRender = navigator.maxTouchPoints > 0 && (Math.min(screen.width,screen.height)<900 || matchMedia('(pointer:coarse)').matches);
+const optionDefaults={camera:mobileRender?2:0,quality:1,fps:60,volume:100,engine:100,effects:100,steering:100,returnSpeed:100};
 const optionsBox=$('#options');
 const ranges={volume:'总音量',engine:'发动机',effects:'环境与音效',steering:'方向盘灵敏度',returnSpeed:'松手回正速度'};
 function validOptions(o){
@@ -1839,6 +1916,7 @@ function validOptions(o){
     Object.keys(ranges).every(k=>Number.isInteger(o[k]) && (['steering','returnSpeed'].includes(k)?o[k]>=50&&o[k]<=200:o[k]>=0&&o[k]<=100));
 }
 let prefs=load('ncd.options',null);
+if(validOptions(prefs))prefs.camera??=optionDefaults.camera;
 if(!validOptions(prefs))prefs={...optionDefaults};
 else if ('day' in prefs){delete prefs.day;store('ncd.options',prefs)}
 for(const [id,title] of Object.entries(ranges)){
@@ -1849,7 +1927,7 @@ for(const [id,title] of Object.entries(ranges)){
   $('#sliders').append(label);
 }
 function showOptions(o){
-  $('#cameraPref').selectedIndex=o.camera||0;
+  $('#cameraPref').selectedIndex=o.camera??optionDefaults.camera;
   $('#mirrorPref').checked=!!o.mirror;$('#fpsPref').checked=!!o.showFPS;
   $('#quality').value=o.quality;$('#fps').value=o.fps;
   for(const k in ranges){const field=$('#opt-'+k);field.value=o[k];field.oninput()}
@@ -1870,6 +1948,7 @@ $('#applyOpts').onclick=()=>{
   prefs=next;optionsBox.close();sfx.setMuted(!sfx.enabled);resize();sfx.ui();
 };
 function acceptedSave(k,v){
+  if(k==='ncd.taxi.v1')return validWallet(v);
   if(/^ncd\.slot[12]\./.test(k))return acceptedSave(k.replace(/^ncd\.slot[12]\./,'ncd.mods.'),v);
   if(k==='ncd.driver.v1')return validDriver(v);
   const int=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
@@ -1942,7 +2021,7 @@ $('#textSave').onclick=()=>{
 $('#readText').onclick=()=>restoreBackup($('#saveText').value);
 let DPR = 1;
 // Landscape phones use a zoomed-out layout viewport. Budget actual canvas pixels.
-const mobileRender = navigator.maxTouchPoints > 0 && (Math.min(screen.width,screen.height)<900 || matchMedia('(pointer:coarse)').matches);
+
 document.body.classList.toggle('mobile-render',mobileRender);
 let FOCAL = 1100;
 let HORIZON = 220;
@@ -2035,7 +2114,7 @@ const SEG_LEN = 200;
 const ROAD_HALF = 1600;
 let CAM_HEIGHT = 520, CAM_BACK = 1500;
 function setCamera(index){
-  [CAM_BACK,CAM_HEIGHT]=[[1500,520],[1180,390],[2140,735],[820,205]][index];
+  [CAM_BACK,CAM_HEIGHT]=[[1500,520],[1180,390],[2140,735],[820,275]][index];
   cameraXPrimed=false;
 }
 const DRAW_DISTANCE = 205;
@@ -2204,6 +2283,7 @@ function applyTrackUI() {
   updateMenuBest();
 }
 function cycleTrack() {
+  if(taxiShift){showPlanner();return}
   if (state !== 'menu') return;
   trackIndex = (trackIndex + 1) % TRACK_DEFS.length;
   buildTrack();
@@ -2232,6 +2312,10 @@ function trackSegAt(total) {
 }
 
 function buildTrack() {
+  if(taxiShift){
+    TRACK=Array.from({length:1300},(_,index)=>({i:index,curve:0,y:0,yEnd:0,props:index%12===0?[{type:'light',side:index%24?1:-1,h:760,off:1.18,seed:index}]:[]}));
+    TOTAL_LEN=TRACK.length*SEG_LEN;return;
+  }
   const def = currentTrack();
   if (highwayMode) {
     TRACK = Array.from({length:1200},(_,i)=>({i,curve:0,y:0,yEnd:0,props:[]}));
@@ -2524,7 +2608,7 @@ function buildScenery() {
   }
 }
 
-function drawBackground(t) {
+function drawBackground(t,yaw=null) {
   ctx.fillStyle = skyGrad;
   ctx.fillRect(0, 0, W, H);
 
@@ -2543,8 +2627,13 @@ function drawBackground(t) {
 
   const sw = scenery.width;
   const x = -sw * .28 + bgShift;
-  ctx.drawImage(scenery, x, 0);
-  drawLandscape24(t);
+  if(yaw===null)ctx.drawImage(scenery,x,0);
+  else{
+    const origin=((-sw*.28-yaw/TAU*sw*2)%sw+sw)%sw;
+    ctx.drawImage(scenery,origin-sw,0);
+    ctx.drawImage(scenery,origin,0);
+  }
+  if(!taxiShift)drawLandscape24(t);
 
   // Horizon bloom
   const hg = ctx.createLinearGradient(0, HORIZON - 50, 0, HORIZON + 48);
@@ -2826,6 +2915,35 @@ function drawStudioWheel(c, x, r, paint, art, detail) {
   disc(7,alloy); disc(5,'#121622'); disc(2,paint.body);
   c.restore();
 }
+// Fit each rack once in the same local coordinates as its side silhouette.
+const rackShapes=new WeakMap();
+function drawRoofRails(c,art){
+  if(!rackShapes.has(art)){
+    const body=new Path2D(art.body),samples=[];
+    c.save();c.resetTransform();
+    for(let x=-212;x<=0;x+=4){
+      let y=-238;
+      while(y< -110&&!c.isPointInPath(body,x,y))y++;
+      samples.push({x,y});
+    }
+    c.restore();
+    const peak=Math.min(...samples.map(p=>p.y));
+    const roof=samples.filter(p=>p.y<=peak+6&&p.y< -110);
+    const path=new Path2D();
+    if(roof.length>10){
+      const a=roof[1],b=roof[roof.length-2];
+      path.moveTo(a.x,a.y+1);
+      path.lineTo(a.x+10,peak-5);
+      path.lineTo(b.x-10,peak-5);
+      path.lineTo(b.x,b.y+1);
+    }
+    rackShapes.set(art,path);
+  }
+  const path=rackShapes.get(art);
+  c.save();c.strokeStyle='#151c29';c.lineWidth=5;c.stroke(path);
+  c.strokeStyle='#abbccc';c.lineWidth=2.8;c.stroke(path);c.restore();
+}
+
 function drawCarSide(c,car,paint,cx,baseY,scale,time,detail=true) {
   scale *= CAR_ART[car.id].sideScale || 1;
   const art = CAR_ART[car.id], suv = car.shape==='suv', four = (art.street&&car.shape!=='coupe')||car.id==='polo15'||['suv','sedan','van','wagon','pickup'].includes(car.shape);
@@ -2901,8 +3019,7 @@ function drawCarSide(c,car,paint,cx,baseY,scale,time,detail=true) {
     ink(c,`M-8 0 L4 ${support} H12 L2 0Z M-26 -5 L29 -1 L25 5 L-26 3Z`,'#10141d','#778393',1.2);
     ink(c,'M-26 -4 L24 0',null,paint.accent,2);c.restore();
   }
-  if(suv) ink(c,'M-208 -192 L-193 -198 H-50 L-36 -193',null,'#95a1b1',3);
-  if(art.rail) ink(c,`M-207 -${art.rail-6} L-195 -${art.rail} H-47 L-32 -${art.rail-4}`,null,'#aeb6c4',3);
+  if(suv||art.rail)drawRoofRails(c,art);
   drawStudioWheel(c,rear,r,paint,art,detail); drawStudioWheel(c,front,r,paint,art,detail);
   c.restore();
 }
@@ -3065,7 +3182,11 @@ function renderRearArt(c,car,paint,x,baseY,w,opts,detailed) {
   } else if(car.id==='cyber'){
     ink(c,'M-183 119 H183 L180 184 H-180Z',metal,'#252a35',2);
     for(let i=0;i<7;i++) ink(c,`M-140 ${52+i*8} H140`,null,'#66717d',2);
-  } else if(suv) ink(c,'M-169 20 L-151 13 H151 L169 20 L153 32 H-153Z',art.axle?paint.accent:'#1a1c26','#abb1c0',2);
+   } else if(suv){
+    c.save();c.clip(new Path2D(art.roof||roof));
+    ink(c,'M-169 20 L-151 13 H151 L169 20 L153 32 H-153Z',art.axle?paint.accent:'#1a1c26','#abb1c0',2);
+    c.restore();
+  }
   else ink(c,'M-147 108 Q0 116 147 108 L120 118 H-120Z','#10131c');
   // A dark backing and a narrow bright core keep the lamp shapes legible at speed.
   both(()=>{
@@ -3126,6 +3247,11 @@ function renderRearArt(c,car,paint,x,baseY,w,opts,detailed) {
 const modBox=$('#mods'), setups=new Map();
 function setupFor(c){if(!setups.has(c.id))setups.set(c.id,load('ncd.mods.'+c.id,{})||{});return setups.get(c.id)}
 function tune(c,m=setupFor(c)){
+ if(taxiShift){
+   const vehicle=taxiBalance.cars.find(item=>item.uid===taxiBalance.active&&item.id===c.id)||taxiBalance.cars.find(item=>item.id===c.id);
+   const health=vehicle?.health??100;
+   return {...c,top:Math.min(c.top,health<30?60:health<60?85:100),zero:c.zero*(1+(100-health)/200),mods:{},brakeQuirk:false};
+ }
  const e=m.engine||0,g=m.gears||0,t=m.tire||0;
  return {...c,mods:m,top:Math.round(c.top*(1+.04*g)),power:Math.round(c.power*(1+.10*e)),zero:c.zero/(1+.10*e),accelRating:Math.min(100,c.accelRating+4*e),handling:Math.min(100,c.handling+3*t),grip:c.grip*(1+.09*t+.04*(m.susp||0))}
 }
@@ -3152,7 +3278,7 @@ function badges(){
 function recordRun(done=false){
   if(!race||race.logged||race.time<=0)return;
   const d=driverStats,p=race.player,id=p.car.id;
-  const meters=Math.max(0,p.total/UNITS_PER_METER);
+  const meters=Math.max(0,(race.odometer??p.total)/UNITS_PER_METER);
   const passes=Math.max(0,p.overtakes);
   const prev=race.checkpoint||{meters:0,time:0,passes:0};
   const delta=Math.max(0,meters-prev.meters);
@@ -3187,15 +3313,15 @@ function openClub(tab){
     const a=document.createElement('article'),b=document.createElement('strong'),p=document.createElement('small');
     b.textContent=title;p.textContent=text;a.append(b,p);tiles.append(a);return a;
   }
-  let glassQueued=false;
+  let buttonsQueued=false;
   function button(parent,text,click){
-    if(!glassQueued){glassQueued=true;queueMicrotask(()=>{glassQueued=false;mountGlass(view)})}
+    if(!buttonsQueued){buttonsQueued=true;queueMicrotask(()=>{buttonsQueued=false;setupButtons(view)})}
     const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=click;parent.append(b);return b;
   }
   if(tab===0){
     view.innerHTML=`<div class="row"><input type="search" aria-label="搜索车型" placeholder="品牌 / 车型"><select aria-label="排序"><option>默认顺序</option><option>极速优先</option><option>马力优先</option><option>加速优先</option><option>品牌排序</option></select><button type="button">★ 收藏</button></div><p></p>`;
 
-    mountGlass(view);
+    setupButtons(view);
     const q=view.querySelector('input'),sort=view.querySelector('select'),fav=view.querySelector('button');
     let only=false;
     function list(){
@@ -3229,7 +3355,7 @@ function openClub(tab){
   }else if(tab===2){
     view.innerHTML='<div class="row"><input maxlength="16" aria-label="车手昵称"><button type="button">保存昵称</button></div><p>从本版开始统计。胜率仅计算完成的对战，最近驾驶保留 12 次。</p>';
 
-    mountGlass(view);
+    setupButtons(view);
     const input=view.querySelector('input');input.value=d.name;
     view.querySelector('button').onclick=e=>{d.name=input.value.trim()||'夜城车手';input.value=d.name;store(driverKey,d);refreshProfile();e.target.textContent='已保存'};
     const main=Object.entries(d.byCar).sort((a,b)=>b[1]-a[1])[0];
@@ -3272,7 +3398,7 @@ function workshop(){
  $('#plans24')?.remove();$('#levels').after(plans);
  plans.innerHTML='<select aria-label="方案" style="background:#172839;color:white;padding:8px"><option value="1">方案 A</option><option value="2">方案 B</option></select> <button>存入方案</button> <button>读取方案</button> <small></small>';
 
- mountGlass(plans);
+ setupButtons(plans);
  const slotKey=()=>`ncd.slot${plans.firstChild.value}.${c.id}`;
  const note=plans.querySelector('small');
  plans.querySelectorAll('button')[0].onclick=()=>{store(slotKey(),m);note.textContent='已存入'};
@@ -3297,15 +3423,21 @@ function workshop(){
  controls();$('#stockMods').onclick=()=>{m={};controls();extras()};$('#cancelMods').onclick=()=>modBox.close();$('#applyMods').onclick=()=>{saveSetup(c,m);modBox.close();updateMenuSelection(true)};modBox.showModal()
 }
 function getPaint(car, idx) {
+  if(taxiShift&&car.id===ownedCar().id)idx=ownedCar().paint;
   const l = car.liveries[idx] || car.liveries[0];
   const m=car.mods||{};return {body:m.body||l.body,accent:l.accent,rim:m.rim||l.rim,spokes:m.spokes||0,name:m.body?'自定义':l.name};
 }
 
+const familyIds=['polo15','touran16','golf8','santana','passat','magotan','lavida','tiguan','fit','corolla','camry','prado','sylphy','mini','hongguang','qinplus','han','l9','yu7','model3','bmw3','a6l','v800','golfR','civicR','rs6','m5','g63','cayenne','maybach','plaid'];
+const familyGarage=familyIds.map(id=>CARS.findIndex(car=>car.id===id)).filter(index=>index>=0);
+const fullGarage=CARS.map((car,index)=>index);
+let garage=fullGarage;
 function buildCards() {
-  $('#rosterSize').textContent = `${CARS.length} 款车型`;
+  $('#rosterSize').textContent = `${garage.length} 款车型`;
   const strip = $('#carStrip');
   strip.innerHTML = '';
-  CARS.forEach((car, i) => {
+  garage.forEach((i,slot) => {
+    const car=CARS[i];
     const b = document.createElement('button');
     b.className = 'car-card';
     b.type = 'button';
@@ -3313,8 +3445,14 @@ function buildCards() {
     b.dataset.index = i;
     b.innerHTML = `
       <canvas aria-hidden="true"></canvas>
-      <div class="meta"><div><b>${car.name}</b><small>${car.brand}</small></div><div class="num">${pad(i + 1)}</div></div>
+      <div class="meta"><div><b>${car.name}</b><small>${car.brand}</small></div><div class="num">${pad(slot + 1)}</div></div>
     `;
+    if(taxiShift){
+      const price=document.createElement('span');
+      price.className='life-price';
+      price.textContent=taxiBalance.cars.some(item=>item.id===car.id)?'已拥有':`¥${fleetPrices[car.id]}`;
+      b.append(price);
+    }
     b.addEventListener('click', () => {
       if (i !== selectedIndex) sfx.ui();
       selectedIndex = i;
@@ -3327,8 +3465,8 @@ function buildCards() {
 }
 
 function drawCardCars() {
-  $$('.car-card').forEach((card, i) => {
-    const car = CARS[i];
+  $$('.car-card').forEach(card => {
+    const car = CARS[Number(card.dataset.index)];
     const cv = $('canvas', card);
     if (!cv) return;
     const rect = card.getBoundingClientRect();
@@ -3362,13 +3500,18 @@ club.addEventListener('close',refreshProfile);
 function updateMenuSelection(redraw) {
   refreshProfile();
   const car = tune(CARS[selectedIndex]);
-  if(driverStats.last!==car.id){driverStats.last=car.id;store(driverKey,driverStats)}
+  if(taxiShift){
+    const vehicle=previewCar();
+    if(vehicle){lifeCar=selectedIndex;taxiBalance.active=vehicle.uid;selectedLivery=vehicle.paint}
+  }
+  else if(driverStats.last!==car.id){driverStats.last=car.id;store(driverKey,driverStats)}
   const paint = getPaint(car, selectedLivery);
   const accent = uiAccent(paint.body);
   document.documentElement.style.setProperty('--car', accent);
   menuEl.style.setProperty('--car', accent);
 
-  $$('.car-card').forEach((el, i) => {
+  $$('.car-card').forEach(el => {
+    const i=Number(el.dataset.index);
     el.classList.toggle('on', i === selectedIndex);
     el.style.setProperty('--card-car', uiAccent(getPaint(CARS[i], i === selectedIndex ? selectedLivery : 0).body));
   });
@@ -3386,6 +3529,11 @@ function updateMenuSelection(redraw) {
   speedCell.title = topNotes[car.id] || (CAR_ART[car.id].street?'游戏调校极速':'车型最高时速');
   speedCell.querySelector('small').textContent = ({roadster:'目标参考',jesko:'实测参考',su7:'实测参考',revuelto:'极速参考',plaid:'赛道套件',rs6:'选装极速'})[car.id] || '极速';
   $('#specTop').innerHTML = car.top + '<em>km/h</em>';
+  if(taxiShift){
+    speedCell.title='夜城人生运营限速';
+    speedCell.querySelector('small').textContent='运营限速';
+    $('#carClass').textContent=previewCar()?'已拥有':`售价 ¥${fleetPrices[car.id]}`;
+  }
   $('#specPower').innerHTML = car.power + '<em>PS</em>';
   $('#specDrive').textContent = car.drive;
   $('#barSpeed').style.setProperty('--w', speedRating + '%');
@@ -3395,10 +3543,11 @@ function updateMenuSelection(redraw) {
   $('#numAccel').textContent = car.accelRating;
   $('#numHandling').textContent = car.handling;
   $('#ghostName').textContent = car.ghost;
-  $('#stageIndex').textContent = pad(selectedIndex + 1);
-  $('#stageTotal').textContent = pad(CARS.length);
+  const slot=garage.indexOf(selectedIndex)+1;
+  $('#stageIndex').textContent = pad(slot);
+  $('#stageTotal').textContent = pad(garage.length);
   $('#hoverBadge').classList.toggle('on', !!car.hover);
-  $('#carCounter').textContent = `${pad(selectedIndex + 1)} — ${pad(CARS.length)}`;
+  $('#carCounter').textContent = `${pad(slot)} — ${pad(garage.length)}`;
 
   // Liveries
   const row = $('#liveryRow');
@@ -3416,10 +3565,15 @@ function updateMenuSelection(redraw) {
   const name = document.createElement('span');
   name.className = 'livery-name';
   name.textContent = paint.name;
-  const holder=document.createElement('div');holder.innerHTML='<button id="modify"></button>';mountGlass(holder);const mod=holder.firstChild;mod.textContent='改装';mod.onclick=workshop;row.append(mod,name);
+  const holder=document.createElement('div');holder.innerHTML='<button id="modify"></button>';setupButtons(holder);const mod=holder.firstChild;mod.textContent='改装';mod.onclick=workshop;row.append(mod,name);
+  if(taxiShift){
+    mod.textContent=previewCar()?'维修与辅助':'购买车辆';
+    mod.onclick=()=>openFleetShop(previewCar()?'service':'new');
+    lifeSummary();
+  }
 
   // keep selected card visible inside the horizontal strip
-  const active = $$('.car-card')[selectedIndex];
+  const active = $('.car-card.on');
   const strip = $('#carStrip');
   if (active && strip && strip.scrollWidth > strip.clientWidth + 2) {
     const sr = strip.getBoundingClientRect();
@@ -3736,7 +3890,7 @@ const aux={beam:1,signal:0,mirror:false};
 const tools24=$('#roadTools'),mirror24=$('#rearView'),rearCtx=mirror24.getContext('2d');
 $('#toolToggle').onclick=()=>tools24.classList.toggle('expanded');
 function auxDisplay(){
-  mirror24.hidden=!aux.mirror;
+  mirror24.hidden=!(aux.mirror||race?.player?.reversing);
   for(const b of $$('[data-aux]')){
     const code=b.dataset.aux;
     if(code==='KeyL')b.textContent=['关灯','近光','远光'][aux.beam];
@@ -3754,6 +3908,7 @@ function carControl(code){
     store('ncd.options',prefs);
   }
   if(code==='KeyB'&&sfx.started&&sfx.enabled){sfx.tone(365,.28,'square',.09);sfx.tone(458,.28,'triangle',.14)}
+  if(taxiShift&&race.city&&['KeyQ','KeyC','KeyJ'].includes(code))race.city.choice=null;
   if(['KeyQ','KeyC','KeyJ'].includes(code))aux.signal=aux.signal===code?0:code;
   auxDisplay();
 }
@@ -3953,13 +4108,14 @@ function getInput() {
     left: input.left || touchInput.left,
     right: input.right || touchInput.right,
     gas: input.gas || touchInput.gas,
-    brake: input.brake || touchInput.brake,
+    brake: input.brake || input.pedal || touchInput.brake,
+    reverse: !!input.reverse,
     nitro: input.nitro || touchInput.nitro,
     smoke: input.smoke || touchInput.smoke
   };
 }
 
-function resetInputs() { centerWheel();
+function resetInputs() { centerWheel();input.reverse=input.pedal=false;
   input.left = input.right = input.gas = input.brake = input.nitro = input.smoke = false;
   touchInput.left = touchInput.right = touchInput.gas = touchInput.brake = touchInput.nitro = touchInput.smoke = false;
   $$('.touch-btn').forEach(b => b.classList.remove('active'));
@@ -4028,7 +4184,7 @@ function buildRace() {
     others.sort((a,b) => Math.abs(a.zero-car.zero) - Math.abs(b.zero-car.zero));
     others.splice(0, Math.floor(Math.random()*3));
   }
-  const settings=gridEnabled()?roster:gridDefaults;
+  const settings=taxiShift?{...gridDefaults,boost:false}:gridEnabled()?roster:gridDefaults;
   if(gridEnabled())for(let i=0;i<opponentCount;i++){
     if(settings.kind==='equal')others[i]=car;
     if(settings.kind==='manual')others[i]=CARS.find(c=>c.id===settings.ids[i])||others[i];
@@ -4055,7 +4211,7 @@ function buildRace() {
     ghostRec: timeTrialMode ? [[0, 0, player.x]] : [],
     ghostBestRec: null, ghostSampleT: timeTrialMode ? 1 / 15 : 0, ghostIdx: 0
   };
-  if (race.highway || (race.free && +$('#freeFlow').value)) setupHighway();
+  if (race.highway || taxiShift || (race.free && +$('#freeFlow').value)) setupHighway();
   if (!highwayMode && !dragMode && currentSeason().id === 'winter') {
     const lanes = [-.48, .34, -.1, .58, -.6, .12];
     // One repeating course. Each driver consumes each obstacle once per lap.
@@ -4097,6 +4253,7 @@ function buildRace() {
   ui.overtakePop.classList.remove('on');
   ui.surfaceWarn.classList.remove('on');
   $('#nitroOverlay').style.opacity = '0';
+  if(taxiShift)startCity();
   updateHud();
   updateMapDots();
 }
@@ -4123,7 +4280,952 @@ function pressGas(source) {
   setLaunchHint('完美起步 · 加速 +50%', true);
 }
 
+const fleetPrices={polo15:0,touran16:2200,golf8:1800,santana:800,passat:3000,magotan:3200,lavida:1250,tiguan:3100,fit:1000,corolla:1500,camry:2550,prado:5500,sylphy:1350,mini:650,hongguang:900,qinplus:1650,han:3800,l9:5800,yu7:5200,model3:4500,bmw3:5000,a6l:6200,v800:6800,golfR:4200,civicR:4100,rs6:8500,m5:8800,g63:9900,cayenne:9200,maybach:12000,plaid:9500};
+const assistParts={
+  warning:['前车预警',60,'接近慢车时提前显示红色警告。'],
+  aeb:['AEB 自动紧急制动',180,'同车道追尾风险较高时自动刹车，解除巡航。'],
+  cruise:['定速巡航',120,'时速达到 20 后，按 K 或使用车控锁定当前速度。踩刹车取消。']
+};
+const taxiKey='ncd.taxi.v1';
+const crossingGap=260*UNITS_PER_METER,firstLine=105*UNITS_PER_METER;
+const turnNames=['直行','右转','掉头','左转'];
+const cityNames=[
+  '北山公园','大学城','北站','机场酒店','机场 T1','机场 T2',
+  '山景花园','夜城大学','体育馆','会展中心','科技园','东部新区',
+  '汽车城','市医院','中央广场','星河商场','金融中心','产业园',
+  '老街','西城车站','星光剧院','夜城大厦','博物馆','东港车站',
+  '枫林小区','南湖公园','图书馆','滨海酒店','海洋馆','码头',
+  '南站','海滨公园','游艇港','音乐厅','灯塔','跨海桥头'
+];
+const cityNodes=cityNames.map((name,id)=>({id,name,x:id%6,y:Math.floor(id/6)}));
+const headings=['北','东','南','西'];
+function adjacent(id,direction){
+  const node=cityNodes[id];
+  if(!node)return -1;
+  return [node.y? id-6:-1,node.x<5?id+1:-1,node.y<5?id+6:-1,node.x?id-1:-1][direction];
+}
+function directionOf(from,to){return [-6,1,6,-1].indexOf(to-from)}
+function cityPath(from,to){
+  const queue=[[from]],seen=new Set([from]);
+  for(const path of queue){
+    const node=path.at(-1);
+    if(node===to)return path;
+    for(let dir=0;dir<4;dir++){
+      const next=adjacent(node,dir);
+      if(next>=0&&!seen.has(next)){seen.add(next);queue.push([...path,next])}
+    }
+  }
+  return [];
+}
+function blocks(from,to){
+  return Math.abs(cityNodes[from].x-cityNodes[to].x)+Math.abs(cityNodes[from].y-cityNodes[to].y);
+}
+const shop=$('#fleetShop'),phone=$('#dispatch');
+const seatsFor=id=>({mini:3,touran16:6,hongguang:6,l9:5,v800:6,prado:6}[id]||4);
+const modelOf=id=>CARS.find(car=>car.id===id);
+const taxiWallet=load(taxiKey,null);
+const taxiBalance=acceptedSave(taxiKey,taxiWallet)?taxiWallet:{cash:500,orders:0};
+const basePrice=id=>fleetPrices[id]||600;
+const vehicleValue=vehicle=>Math.floor(basePrice(vehicle.id)*(.8-Math.min(.33,vehicle.km/420000))*vehicle.health/100);
+const repairPrice=vehicle=>Math.ceil((100-vehicle.health)*(1+basePrice(vehicle.id)/420));
+function validVehicle(vehicle){
+  return vehicle&&familyIds.includes(vehicle.id)&&Number.isSafeInteger(vehicle.uid)&&vehicle.uid>0&&
+    Number.isFinite(vehicle.km)&&vehicle.km>=0&&Number.isFinite(vehicle.health)&&vehicle.health>=0&&vehicle.health<=100&&
+    Number.isInteger(vehicle.paint)&&!!modelOf(vehicle.id).liveries[vehicle.paint]&&
+    Array.isArray(vehicle.parts)&&vehicle.parts.every(part=>Object.hasOwn(assistParts,part));
+}
+function validWallet(wallet){
+  if(!Number.isSafeInteger(wallet?.cash)||wallet.cash<0||!Number.isSafeInteger(wallet.orders)||wallet.orders<0)return false;
+  if(wallet.cars===undefined)return wallet.fleet===undefined||(wallet.fleet?.polo15!==undefined&&Object.entries(wallet.fleet).every(([id,parts])=>familyIds.includes(id)&&Array.isArray(parts)&&parts.every(key=>Object.hasOwn(assistParts,key))));
+  if(!Array.isArray(wallet.cars)||!Array.isArray(wallet.market)||!wallet.cars.some(car=>car?.id==='polo15'&&car.uid===1))return false;
+  const all=[...wallet.cars,...wallet.market];
+  return all.every(validVehicle)&&new Set(all.map(car=>car.uid)).size===all.length&&Number.isSafeInteger(wallet.serial)&&all.every(car=>car.uid<wallet.serial)&&
+    wallet.market.every(car=>Number.isSafeInteger(car.price)&&car.price>0)&&wallet.cars.some(car=>car.uid===wallet.active);
+}
+function newVehicle(id,parts=[],paint=0){
+  return {id,uid:taxiBalance.serial++,km:0,health:100,parts,paint};
+}
+function refreshListings(){
+  const ids=familyIds.filter(id=>id!=='polo15');
+  const choices=['santana','fit','mini',...ids.filter(id=>!['santana','fit','mini'].includes(id)).sort(()=>Math.random()-.5)].slice(0,10);
+  taxiBalance.market=choices.map((id,index)=>{
+    const car=newVehicle(id,index%3===1?['warning']:index%3===2?['aeb']:[],Math.floor(Math.random()*modelOf(id).liveries.length));
+    car.km=1000+Math.floor(Math.random()*155000);
+    car.health=index===0?79:55+Math.floor(Math.random()*45);
+    car.price=Math.max(vehicleValue(car)+15,Math.round(basePrice(id)*(.25+car.health*.0048-car.km/1200000)));
+    if(!index)car.price=445;
+    return car;
+  });
+  taxiBalance.refreshAt=Date.now()+60000;
+}
+if(!taxiBalance.cars){
+  taxiBalance.serial=1;
+  taxiBalance.cars=Object.entries({polo15:[],...taxiBalance.fleet}).map(([id,parts])=>newVehicle(id,parts));
+  delete taxiBalance.fleet;
+  taxiBalance.active=1;
+  refreshListings();
+  store(taxiKey,taxiBalance);
+}
+const ownedCar=()=>taxiBalance.cars.find(car=>car.uid===taxiBalance.active);
+window.addEventListener('pagehide',()=>{if(taxiShift&&race?.city)saveLife()});
+const previewCar=()=>ownedCar().id===CARS[selectedIndex].id?ownedCar():taxiBalance.cars.find(car=>car.id===CARS[selectedIndex].id);
+let taxiShift=false,previousGarage,lifeCar=CARS.indexOf(modelOf(ownedCar().id));
+const modes=['自由驾驶','网约车','顺风车'];
+let service=1,destination=5,shopPage='garage',pendingAction='';
+const shopList=$('#shopParts');
+function lifeSummary(){
+  if(!taxiShift)return;
+  const car=previewCar(),id=CARS[selectedIndex].id;
+  $('#lifeMoney').textContent=`¥${taxiBalance.cash}`;
+  $('#lifeOrders').textContent=car?`${seatsFor(id)} 客座 · 车况 ${Math.floor(car.health)}%`:`售价 ¥${fleetPrices[id]}`;
+  $('#startBtn span').textContent=!car?'查看新车':car.health<30&&car.uid!==1?'维修后出车':'开始出车';
+  $('#startModeText').textContent=modes[service]+(service===1?' · 平台派单':destination>=0?' · '+cityNames[destination]:' · 随心开');
+  $('#routeSetup').textContent=service===1?'平台派单':destination<0?'选择目的地':cityNames[destination];
+  $('#routeSetup').disabled=service===1;
+}
+function foldPhone(fold){
+  phone.classList.toggle('folded',fold);
+  $('#foldPhone').textContent=fold?'查看':'收起';
+  $('#foldPhone').setAttribute('aria-expanded',String(!fold));
+}
+function shopRow(name,detail,actions){
+  const row=document.createElement('div');
+  row.className='part';
+  const info=document.createElement('div'),title=document.createElement('b'),desc=document.createElement('p');
+  title.textContent=name;desc.textContent=detail;info.append(title,desc);row.append(info);
+  const buttons=document.createElement('div');
+  for(const [label,action] of actions){
+    const button=document.createElement('button');
+    button.textContent=label;button.disabled=!action;button.onclick=action;buttons.append(button);
+  }
+  row.append(buttons);shopList.append(row);
+}
+function trade(label,cost,change,confirm=false){
+  if(!shop.open||state!=='menu')return;
+  if(cost>taxiBalance.cash){$('#shopNote').textContent=`还差 ¥${cost-taxiBalance.cash}`;return}
+  if(confirm&&pendingAction!==label){pendingAction=label;$('#shopNote').textContent=`再次点击确认：${label}`;return}
+  const original=JSON.stringify(taxiBalance);
+  change();
+  taxiBalance.cash-=cost;
+  try{
+    if(!validWallet(taxiBalance))throw Error();
+    localStorage.setItem(taxiKey,JSON.stringify(taxiBalance));
+  }catch{
+    Object.assign(taxiBalance,JSON.parse(original));openFleetShop(shopPage);
+    $('#shopNote').textContent='保存失败，交易已撤销';return;
+  }
+  selectVehicle(ownedCar());
+  openFleetShop(shopPage);
+  $('#shopNote').textContent=confirm?`${label}成功`:`${label} · ${cost>0?'支出':'收入'} ¥${Math.abs(cost)}`;
+}
+function selectVehicle(vehicle){
+  taxiBalance.active=vehicle.uid;
+  selectedIndex=CARS.indexOf(modelOf(vehicle.id));
+  selectedLivery=vehicle.paint;
+  buildCards();updateMenuSelection(false);
+}
+function buyVehicle(vehicle,used,exchange=false){
+  const old=ownedCar(),cost=(used?vehicle.price:basePrice(vehicle.id))-(exchange?vehicleValue(old):0);
+  const label=`${exchange?'置换':'购买'} ${modelOf(vehicle.id).cn} #${vehicle.uid||'新车'} · ${cost<0?'返还':'支付'} ¥${Math.abs(cost)}`;
+  trade(label,cost,()=>{
+    if(exchange)taxiBalance.cars=taxiBalance.cars.filter(car=>car.uid!==old.uid);
+    const acquired=used?vehicle:newVehicle(vehicle.id,[],vehicle.paint);
+    if(used)taxiBalance.market=taxiBalance.market.filter(car=>car!==vehicle);
+    taxiBalance.cars.push(acquired);taxiBalance.active=acquired.uid;shopPage='garage';
+  },true);
+}
+function vehicleInfo(car){
+  return `${modelOf(car.id).liveries[car.paint].name} · ${Math.floor(car.km).toLocaleString()} km · ${Math.floor(car.health)}% · ${seatsFor(car.id)} 客座\n${car.parts.map(key=>assistParts[key][0]).join(' / ')||'原厂配置'}${car.health<30?' · 待修复':''}`;
+}
+function openFleetShop(page='garage'){
+  if(!taxiShift||state!=='menu')return;
+  shopPage=page;pendingAction='';
+  const car=ownedCar(),model=CARS[selectedIndex];
+  $('#shopTitle').textContent='夜城车行';
+  $('#shopCash').textContent=`¥${taxiBalance.cash} · ${modelOf(car.id).cn} #${car.uid} · 已送 ${taxiBalance.orders} 单`;
+  $('#shopNote').textContent='交易按车保存 · 首辆 Polo 不可出售';
+  for(const tab of $$('#shopTabs button'))tab.classList.toggle('on',tab.dataset.page===page);
+  shopList.replaceChildren();
+  if(page==='garage'){
+    for(const item of taxiBalance.cars){
+      const actions=[[car===item?'使用中':'换用',car===item?null:()=>{selectVehicle(item);store(taxiKey,taxiBalance);openFleetShop('garage')}]];
+      if(item.uid!==1)actions.push([`卖 ¥${vehicleValue(item)}`,()=>trade(`出售 #${item.uid} · 回收 ¥${vehicleValue(item)}`,-vehicleValue(item),()=>{
+        taxiBalance.cars=taxiBalance.cars.filter(other=>other!==item);
+        if(car===item)taxiBalance.active=1;
+      },true)]);
+      shopRow(`${modelOf(item.id).cn} #${item.uid}`,vehicleInfo(item),actions);
+    }
+  }else if(page==='service'){
+    const repair=repairPrice(car);
+    shopRow(`车况 ${Math.floor(car.health)}%`,vehicleInfo(car),[[repair?`维修 ¥${repair}`:'完好',repair?()=>trade('整车维修',repair,()=>car.health=100):null]]);
+    for(const [key,[name,price,desc]] of Object.entries(assistParts)){
+      const installed=car.parts.includes(key);
+      shopRow(name,desc,[[installed?'已安装':`安装 ¥${price}`,installed?null:()=>trade(name,price,()=>car.parts.push(key))]]);
+    }
+  }else{
+    const used=page==='used';
+    if(used)shopRow('精选二手车','每分钟可换一批，部分自带辅助设备。',[['刷新车源',()=>{
+      if(Date.now()<taxiBalance.refreshAt){$('#shopNote').textContent=`${Math.ceil((taxiBalance.refreshAt-Date.now())/1000)} 秒后可刷新`;return}
+      refreshListings();store(taxiKey,taxiBalance);openFleetShop('used');
+    }]]);
+    const models=[model,...familyGarage.map(index=>CARS[index]).filter(other=>other!==model)];
+    for(const item of used?taxiBalance.market:models.map(entry=>({id:entry.id,paint:0}))){
+      const price=used?item.price:basePrice(item.id);
+      const entry=modelOf(item.id);
+      const actions=[[`购买 ¥${price}`,()=>buyVehicle(item,used)]];
+      if(car.uid!==1)actions.push(['以旧换新',()=>buyVehicle(item,used,true)]);
+      if(!used&&entry.liveries.length>1)actions.push(['换颜色',event=>{
+        item.paint=(item.paint+1)%entry.liveries.length;
+        event.target.closest('.part').querySelector('p').textContent=`${entry.liveries[item.paint].name} · ${seatsFor(item.id)} 客座`;
+        pendingAction='';
+      }]);
+      shopRow(entry.cn+(used?` #${item.uid}`:''),used?vehicleInfo(item):`${entry.liveries[0].name} · ${seatsFor(item.id)} 客座`,actions);
+    }
+  }
+  setupButtons(shopList);shopList.scrollTop=0;
+  if(!shop.open)shop.showModal();
+}
+$('#shopClose').onclick=()=>shop.close();
+for(const button of $$('[data-page]'))button.onclick=()=>openFleetShop(button.dataset.page);
+const navDialog=$('#cityPlanner');
+function cityMap(canvas,route,position){
+  const pen=canvas.getContext('2d'),width=canvas.width,height=canvas.height;
+  const large=canvas.id==='planMap';
+  const padX=large?40:16,padY=large?23:12;
+  const point=id=>[padX+cityNodes[id].x*(width-2*padX)/5,padY+cityNodes[id].y*(height-2*padY)/5];
+  pen.fillStyle='#0d1928';pen.fillRect(0,0,width,height);
+  pen.strokeStyle='#364c65';pen.lineWidth=4;pen.beginPath();
+  for(let row=0;row<6;row++){
+    pen.moveTo(...point(row*6));pen.lineTo(...point(row*6+5));
+    pen.moveTo(...point(row));pen.lineTo(...point(row+30));
+  }
+  pen.stroke();
+  const start=point(position.from),end=point(position.next);
+  const progress=clamp(1-(position.line-position.total)/crossingGap,0,1);
+  const current=start.map((coord,index)=>coord+(end[index]-coord)*progress);
+  pen.beginPath();pen.moveTo(...current);
+  for(const node of route)pen.lineTo(...point(node));
+  pen.strokeStyle='#63ffdc';pen.lineWidth=5;pen.stroke();
+  for(const [coords,color] of [[point(route.at(-1)),'#ffcb65'],[current,'#fff']]){
+    pen.fillStyle=color;pen.beginPath();pen.arc(...coords,7,0,TAU);pen.fill();
+  }
+  if(large){
+    pen.font='bold 12px sans-serif';pen.textAlign='center';
+    for(const node of cityNodes){
+      const [left,top]=point(node.id);
+      pen.fillStyle='#0b1524';pen.fillRect(left-34,top+6,68,16);
+      pen.fillStyle=node.id===route.at(-1)?'#ffda79':route.includes(node.id)?'#8effde':'#d7e2f0';
+      pen.fillText(node.name,left,top+18,67);
+    }
+  }
+}
+function citySignal(total){
+  const index=Math.max(0,Math.ceil((total-firstLine)/crossingGap));
+  const line=firstLine+index*crossingGap;
+  const city=race.city;
+  const previous=index<city.index&&city.previousSignal;
+  const heading=previous?previous.heading:city.heading;
+  let node=previous?previous.node:city.next;
+  for(let step=city.index;step<index;step++){
+    const next=adjacent(node,city.heading);
+    if(next<0)break;
+    node=next;
+  }
+  const phase=(race.time+node*7+heading%2*12)%24;
+  const color=phase<12?0:phase<15?1:2;
+  return {index,line,distance:(line-total)/UNITS_PER_METER,color,seconds:Math.ceil([12,15,24][color]-phase),name:cityNames[node],ink:['#64ffb4','#ffda65','#ff6868'][color]};
+}
+function saveLife(){
+  try{localStorage.setItem(taxiKey,JSON.stringify(taxiBalance))}
+  catch{showToast('未能保存','请检查设备存储空间')}
+}
+function fineLife(reason,price){
+  const amount=Math.min(price,taxiBalance.cash);
+  taxiBalance.cash-=amount;
+  if(reason==='车辆碰撞')ownedCar().health=Math.max(0,ownedCar().health-5);
+  saveLife();lifeSummary();
+  showToast(`${reason} · 扣款 ¥${amount}`,`余额 ¥${taxiBalance.cash} · 车况 ${Math.floor(ownedCar().health)}%`,2.5);
+}
+function chosenTurn(){return race.city.choice??(aux.signal==='KeyQ'?3:aux.signal==='KeyC'?1:0)}
+function legalTurn(turn){
+  const city=race.city;
+  return adjacent(city.next,(city.heading+turn)%4)>=0;
+}
+function turnForPath(path){
+  return path.length>1?(directionOf(path[0],path[1])-race.city.heading+4)%4:0;
+}
+function plannedTurn(){
+  const choice=chosenTurn();
+  if(legalTurn(choice))return choice;
+  const path=race.city.path;
+  if(path.length>1&&legalTurn(turnForPath(path)))return turnForPath(path);
+  return [0,1,3,2].find(legalTurn);
+}
+function selectTurn(turn){
+  if(state!=='racing'||!race?.city||!legalTurn(turn))return;
+  race.city.choice=turn;
+  aux.signal=turn===3?'KeyQ':turn===1?'KeyC':0;
+  auxDisplay();
+}
+for(const button of $$('#turnPick button'))button.onclick=()=>selectTurn(Number(button.dataset.turn));
+
+// Keep lateral corrections independent of an explicit turn selection. A held
+// steering input at the stop line chooses an exit without sliding off the road.
+function citySteer(axis,dt){
+  const city=race.city;
+  const turn=Math.abs(axis)>=.55?(axis<0?3:1):0;
+  if(!turn||city.steering!==turn){
+    city.steering=turn;city.held=0;city.captured=false;
+  }
+  if(city.captured)return 0;
+  if(!turn||city.line-race.player.total>18*UNITS_PER_METER||!legalTurn(turn))return axis;
+  if(city.choice!=null||aux.signal){
+    if(chosenTurn()!==turn)return axis;
+    city.captured=true;
+    return 0;
+  }
+  city.held+=dt;
+  if(city.held>=.16||city.line-race.player.total<=race.player.speed*dt+10){
+    selectTurn(turn);
+    city.captured=true;
+  }
+  return 0;
+}
+// City intersections currently use circular signals only.
+function rightOnRed(signal,turn){return signal.color===2&&turn===1}
+function cityRules(oldTotal){
+  const driver=race.player,city=race.city;
+  const moved=Math.abs(driver.total-oldTotal)/UNITS_PER_METER;
+  const vehicle=ownedCar();
+  vehicle.km+=moved/1000;vehicle.health=Math.max(0,vehicle.health-moved/20000);
+  if(race.time>=city.nextSave){city.nextSave=race.time+8;saveLife()}
+  if(driver.total>city.line){
+    const signal=citySignal(city.line-1),selected=plannedTurn();
+    const wrong=city.path.length>1&&selected!==turnForPath(city.path);
+    if(signal.color===2&&!rightOnRed(signal,selected))fineLife('闯红灯',50);
+    else if(wrong)showToast('导航已重新规划','重新计算剩余路程，车费不变',1.6);
+    race.turn=selected?{line:city.line,kind:selected,heading:city.heading,node:city.next,length:42}:null;
+    city.previousSignal={node:city.next,heading:city.heading};
+    city.from=city.next;city.heading=(city.heading+selected)%4;
+    city.next=adjacent(city.from,city.heading);
+    city.index++;city.line+=crossingGap;city.choice=null;aux.signal=0;auxDisplay();
+    if(race.offer){race.offer=null;race.offerAt=race.time+1}
+    rebuildRoute();
+  }
+  const next=citySignal(driver.total),near=next.distance<=115;
+  const turning=race.turn&&(driver.total-race.turn.line)<race.turn.length*UNITS_PER_METER;
+  const turn=near?plannedTurn():null;
+  const text=near?`${['绿灯','黄灯','红灯'][next.color]} ${next.seconds}s · ${Math.ceil(next.distance)}m · ${rightOnRed(next,turn)?'让行后右转':turnNames[turn]}`:
+    turning?`${turnNames[race.turn.kind]} · 向${headings[city.heading]} · ${next.name}`:'';
+  const panel=$('#cityLight');
+  if(panel.textContent!==text){panel.textContent=text;panel.style.color=near?next.ink:'#88ffe0'}
+  if($('#turnPick').hidden===near)$('#turnPick').hidden=!near;
+  if(near)for(const button of $$('#turnPick button')){
+    const turn=Number(button.dataset.turn);
+    button.disabled=!legalTurn(turn);
+    button.classList.toggle('on',turn===plannedTurn());
+    button.classList.toggle('suggested',city.path.length>1&&turn===turnForPath(city.path));
+  }
+}
+function startCity(){
+  race.city={from:20,next:14,heading:0,index:0,line:firstLine,nextSave:8,choice:null,path:[],stops:[],jobs:[],nonce:taxiBalance.orders,personal:service===1?-1:destination,mode:service};
+  race.offer=null;race.offerAt=0;
+  rebuildRoute();
+  if(service!==0)dispatchTaxi();
+  foldPhone(!race.offer);
+}
+function routeThrough(from,targets){
+  const path=[from];
+  for(const target of targets)path.push(...cityPath(path.at(-1),target).slice(1));
+  return path;
+}
+function targetsFor(stops){
+  const goals=stops.map(stop=>stop.node);
+  if(race.city.personal>=0)goals.push(race.city.personal);
+  return goals;
+}
+const stopOffset=55*UNITS_PER_METER,stopRadius=30*UNITS_PER_METER;
+function routeFromCar(targets){
+  const city=race.city;
+  if(targets[0]===city.next&&city.line-race.player.total<stopOffset-stopRadius){
+    const via=adjacent(city.next,(city.heading+plannedTurn())%4);
+    return routeThrough(city.next,[via,...targets]);
+  }
+  return routeThrough(city.next,targets);
+}
+function rebuildRoute(){
+  const city=race.city,stop=city.stops[0],target=stop?.node??city.personal;
+  const job=stop?.job;
+  const path=routeFromCar(target<0?[]:[target]);
+  city.path=path;
+  city.mapPath=[...path,...routeThrough(path.at(-1),targetsFor(city.stops).slice(1)).slice(1)];
+  race.taxi=target<0?null:{target:city.line+(path.length-1)*crossingGap-stopOffset,hold:0,loaded:stop?.drop??true,
+    personal:!job,pickup:cityNames[target],destination:cityNames[target],fare:job?.fare||0};
+  if(race.taxi)race.taxi.meters=Math.max(1,taxiDistance());
+  city.paintAt=0;
+  updatePhone();
+}
+function taxiDistance(){return (race.taxi.target-race.player.total)/UNITS_PER_METER}
+function freeSeats(){
+  return seatsFor(ownedCar().id)-race.city.jobs.reduce((count,job)=>count+job.people,0);
+}
+function candidateRide(){
+  const city=race.city,shared=city.mode===2;
+  if(!city.mode||!freeSeats()||city.jobs.length>=3||(!shared&&city.jobs.length))return null;
+  if(shared&&(city.personal<0||city.next===city.personal))return null;
+  const goals=targetsFor(city.stops),base=routeFromCar(goals);
+  const start=city.line-race.player.total<9500?1:0;
+  const number=city.nonce++;
+  let pickup,drop,insert=0,after=1,extra=0;
+  if(shared){
+    if(base.length<=start+1)return null;
+    const at=start+number%Math.min(2,base.length-start-1);
+    pickup=base[at];
+    const last=at+1+number%(base.length-at-1);
+    drop=base[last];
+    if(number%4===3&&base.length>=5){
+      const alternate=adjacent(drop,(number+1)%4);
+      if(alternate>=0&&alternate!==pickup)drop=alternate;
+    }
+    if(pickup===drop)return null;
+    let best=Infinity;
+    for(let first=0;first<=city.stops.length;first++){
+      for(let second=first+1;second<=city.stops.length+1;second++){
+        const pending=[...goals];
+        pending.splice(first,0,pickup);pending.splice(second,0,drop);
+        const cost=routeFromCar(pending).length-base.length;
+        if(cost<best){best=cost;insert=first;after=second}
+      }
+    }
+    if(best>2||best>(base.length-1)*.5)return null;
+    extra=best*260;
+  }else{
+    pickup=start?adjacent(city.next,(city.heading+plannedTurn())%4):city.next;
+    const options=cityNodes.filter(node=>blocks(pickup,node.id)>=2&&blocks(pickup,node.id)<=5);
+    drop=options[number%options.length].id;
+  }
+  const people=1+number%Math.min(3,freeSeats());
+  const meters=blocks(pickup,drop)*260;
+  return {pickup,drop,insert,after,people,meters,extra,fare:Math.round((shared?18:38)+meters*(shared?.035:.06)+people*4)};
+}
+function dispatchTaxi(){
+  race.offer=candidateRide();
+  race.offerAt=race.time+6;
+  updatePhone();
+  if(race.offer)foldPhone(false);
+}
+function updatePhone(){
+  const city=race.city,offer=race.offer,job=race.taxi;
+  $('#phoneActions').hidden=!offer;
+  $('#cabNav').hidden=!!offer;
+  $('#rideCard').hidden=!offer;
+  $('#phonePlan').textContent=`${modes[city.mode]} · 导航设置`;
+  $('#rideList').textContent=city.jobs.map(item=>`${item.loaded?'送':'接'} ${cityNames[item.loaded?item.drop:item.pickup]} ×${item.people}`).join(' / ');
+  if(offer){
+    $('#phoneStatus').textContent=city.mode===2?'顺路邀约':'网约车订单';
+    $('#phoneFare').textContent=`¥${offer.fare}`;
+    $('#phoneTrip').textContent=`${offer.people}人 · ${offer.meters} m`;
+    $('#phoneFrom').textContent=cityNames[offer.pickup];
+    $('#phoneTo').textContent=cityNames[offer.drop];
+    $('#phoneGuide').textContent=city.mode===2?`额外绕行 ${offer.extra} m · 可用 ${freeSeats()} 座`:'接单后自动导航';
+  }else if(!job){
+    $('#phoneStatus').textContent=city.mode===1?'正在听单':'自由行驶';
+    $('#phoneGuide').textContent='可在导航设置中选择目的地';
+  }
+  phoneNavigation();
+}
+function routeInstruction(path,heading,distance){
+  const turn=(directionOf(path[0],path[1])-heading+4)%4;
+  return `${['↑','→','↶','←'][turn]} ${distance>0?distance+' 米后':'现在'} · ${cityNames[path[0]]}${turnNames[turn]}`;
+}
+function phoneNavigation(){
+  const city=race.city,job=race.taxi;
+  const signal=citySignal(race.player.total);
+  const remaining=job?Math.max(0,Math.ceil(taxiDistance())):0;
+  const path=city.path,meters=Math.ceil(signal.distance);
+  const task=job?.personal?'到达':job?.loaded?'送客':'接客';
+  let hint=`向${headings[city.heading]}行驶 · 前方 ${meters} 米 ${signal.name}`,after='';
+  if(job&&path.length>1){
+    hint=routeInstruction(path,city.heading,meters);
+    after='随后 '+(path.length>2?routeInstruction(path.slice(1),directionOf(path[0],path[1]),260):
+      `205 米后靠右停车 · ${job.destination}`);
+  }else if(job){
+    const p=race.player;
+    const action=remaining>30?`${remaining} 米后靠右停车`:p.reversing?'松开倒车键':p.x<.32?'向右驶入停车区':p.x>.92?'向左回到停车区':job.hold>0?'保持停稳':'请刹车停稳';
+    hint=`${action} · ${job.destination}`;
+    after=`${job.personal?'目的地':task} · 在标记区停稳 1.5 秒`;
+  }
+  if(!race.offer){
+    $('#turnHint').textContent=[hint,after].filter(Boolean).join('\n');
+    if(job){
+      $('#phoneStatus').textContent=`${task} · ${job.destination} · ${remaining} 米`;
+      $('#phoneGuide').textContent=`${job.personal?'目的地':job.loaded?'送客':'接客'} · 剩余 ${remaining} m`;
+    }
+    if(!phone.classList.contains('folded'))cityMap($('#cabNav canvas'),city.mapPath,{...city,total:race.player.total});
+  }
+  $('#nextAction').textContent=hint;
+  $('#afterAction').textContent=after;
+}
+$('#foldPhone').onclick=()=>{foldPhone(!phone.classList.contains('folded'));phoneNavigation()};
+$('#takeFare').onclick=()=>{
+  if(state!=='racing'||!race?.offer||race.boarding)return;
+  const job=race.offer,city=race.city;
+  if(job.people>freeSeats())return;
+  city.jobs.push(job);
+  city.stops.splice(job.insert,0,{node:job.pickup,job,drop:false});
+  city.stops.splice(job.after,0,{node:job.drop,job,drop:true});
+  race.offer=null;race.offerAt=race.time+6;rebuildRoute();foldPhone(true);
+};
+$('#skipFare').onclick=()=>{
+  if(state!=='racing'||!race?.offer)return;
+  race.offer=null;race.offerAt=race.time+6;updatePhone();foldPhone(true);
+};
+function driveTaxi(dt){
+  const city=race.city,job=race.taxi,driver=race.player;
+  if(driver.reversing&&job&&city.path.length>1&&city.path.at(-1)===city.next&&
+      city.line-driver.total>=stopOffset-stopRadius){
+    rebuildRoute();
+    return;
+  }
+  if(race.boarding){
+    const scene=race.boarding;
+    scene.time+=dt;
+    if(scene.time<scene.duration){drawBoarding(scene);return}
+    hideBoarding();
+    finishStop();
+    return;
+  }
+  if(city.paintAt<=race.time){phoneNavigation();city.paintAt=race.time+.2}
+  if(!race.offer&&city.mode&&race.time>=race.offerAt&&(!job||taxiDistance()>80))dispatchTaxi();
+  if(!job)return;
+  const remaining=taxiDistance();
+  if(remaining< -30){race.offer=null;race.offerAt=race.time+6;rebuildRoute();showToast('错过站点','请按导航返回');return}
+  const ready=remaining<=30&&driver.x>=.32&&driver.x<=.92&&!driver.reversing&&driver.speed<5*SPEED_SCALE;
+  job.hold=ready?job.hold+dt:0;
+  if(job.hold<1.5)return;
+  if(city.stops.length){beginBoarding();return}
+  finishStop();
+}
+function finishStop(){
+  const city=race.city,job=race.taxi;
+  race.offer=null;race.offerAt=race.time+5;
+  if(!city.stops.length){
+    city.personal=-1;city.mode=0;showToast('已到达目的地',job.destination);
+  }else{
+    const node=city.stops[0].node;
+    let boarded=0,earned=0;
+    while(city.stops[0]?.node===node){
+      const stop=city.stops.shift();
+      if(!stop.drop){stop.job.loaded=true;boarded+=stop.job.people}
+      else{
+        city.jobs=city.jobs.filter(item=>item!==stop.job);
+        earned+=stop.job.fare;taxiBalance.orders++;
+      }
+    }
+    taxiBalance.cash+=earned;saveLife();lifeSummary();
+    if(!city.jobs.length&&city.personal===node){city.personal=-1;city.mode=0}
+    showToast([boarded?`${boarded} 人上车`:'',earned?`到账 ¥${earned}`:''].filter(Boolean).join(' · '),
+      city.jobs.length?`下一站 ${cityNames[city.stops[0].node]}`:city.personal>=0?`继续前往${cityNames[city.personal]}`:`余额 ¥${taxiBalance.cash}`);
+  }
+  rebuildRoute();foldPhone(true);
+}
+function showPlanner(){
+  if(race?.boarding)return;
+  const driving=state==='racing',city=driving?race.city:null;
+  if(!taxiShift||(!driving&&state!=='menu'))return;
+  const mode=city?.mode??service;
+  const goal=city?.personal??destination;
+  const start=city?.next??14;
+  const select=$('#cityDestination');
+  select.replaceChildren(new Option('不设目的地','-1'),...cityNames.map((name,index)=>new Option(name,index)));
+  select.value=String(goal);
+  $('#driveStyle').value=String(mode);
+  function preview(){
+    const style=+$('#driveStyle').value;
+    select.disabled=style===1;
+    const end=style===1?-1:+select.value;
+    const pending=city?.stops.map(stop=>stop.node)||[];
+    if(end>=0)pending.push(end);
+    const path=city?routeFromCar(pending):routeThrough(start,pending);
+    cityMap($('#planMap'),path,city?{...city,total:race.player.total}:{from:20,next:14,line:firstLine,total:0});
+    const ahead=Math.ceil(((city?.line??firstLine)-(city?race.player.total:0))/UNITS_PER_METER);
+    const first=path.length>1?routeInstruction(path,city?.heading??0,ahead):`前方 ${cityNames[start]} · ${pending.length?'靠右停车':'自由驾驶'}`;
+    $('#planInfo').textContent=first+(pending.length?`\n终点 ${cityNames[pending.at(-1)]} · 全程约 ${Math.max(0,ahead+260*(path.length-1)-55)} 米`:'')+(city?.jobs.length?' · 保留已接订单':'');
+    $('#planGo').disabled=style===2&&end<0;
+  }
+  select.onchange=preview;$('#driveStyle').onchange=preview;preview();
+  $('#planMap').onclick=event=>{
+    if(select.disabled)return;
+    const rect=event.currentTarget.getBoundingClientRect();
+    const column=clamp(Math.round(((event.clientX-rect.left)/rect.width*480-40)*5/400),0,5);
+    const row=clamp(Math.round(((event.clientY-rect.top)/rect.height*240-30)*5/194),0,5);
+    select.value=String(row*6+column);preview();
+  };
+  $('#planGo').onclick=()=>{
+    service=+$('#driveStyle').value;destination=service===1?-1:+select.value;
+    if(city){
+      city.mode=service;city.personal=destination;
+      race.offer=null;race.offerAt=race.time+1;rebuildRoute();foldPhone(true);
+    }
+    lifeSummary();navDialog.close();
+  };
+  if(driving)resetInputs();
+  navDialog.showModal();
+}
+$('#planBack').onclick=()=>navDialog.close();
+$('#phonePlan').onclick=$('#routeSetup').onclick=showPlanner;
+$('#lifeMode').onclick=showPlanner;
+$('#marketOpen').onclick=()=>openFleetShop('used');
+$('#myFleet').onclick=()=>openFleetShop('garage');
+
+// World metres: +X east, +Z north. The stop line is 21 m before the node.
+const blockMetres=crossingGap/UNITS_PER_METER;
+function cityPose(total,lane){
+  const c=race.city;
+  let node=c.next,heading=c.heading,kind=0,d=(total-c.line)/UNITS_PER_METER;
+  if(race.turn&&total<race.turn.line+42*UNITS_PER_METER){
+    ({node,heading,kind}=race.turn);
+    d=(total-race.turn.line)/UNITS_PER_METER;
+  }else if(d>=0)kind=plannedTurn();
+  const base=heading*Math.PI/2;
+  let x=0,z=d-21,angle=0;
+  if(d>=0&&kind){
+    const side=kind===1?1:-1;
+    const t=Math.min(1,d/42);
+    const u=t*t*(3-2*t);
+    if(kind===2){
+      angle=-Math.PI*u;
+      x=-9*Math.sin(Math.PI*t)**2;
+      z=-21+22*Math.sin(Math.PI*t)-Math.max(0,d-42);
+    }else{
+      angle=side*Math.PI/2*u;
+      x=side*(21*t*t+Math.max(0,d-42));
+      z=-21*(1-t)**2;
+    }
+  }
+  const yaw=base+angle,offset=lane*ROAD_HALF/UNITS_PER_METER;
+  return {
+    x:cityNodes[node].x*blockMetres+Math.cos(base)*x+Math.sin(base)*z+Math.cos(yaw)*offset,
+    z:-cityNodes[node].y*blockMetres-Math.sin(base)*x+Math.cos(base)*z-Math.sin(yaw)*offset,
+    yaw
+  };
+}
+function cityCamera(){
+  const p=race.player,car=cityPose(p.total,p.x);
+  const yaw=car.yaw+p.visualSteer*.075,back=CAM_BACK/UNITS_PER_METER;
+  return {x:car.x-Math.sin(yaw)*back,z:car.z-Math.cos(yaw)*back,yaw};
+}
+
+function renderCityView(){
+  const eye=cityCamera(),sin=Math.sin(eye.yaw),cos=Math.cos(eye.yaw);
+  const height=CAM_HEIGHT/UNITS_PER_METER,items=[];
+  drawBackground(worldTime,eye.yaw);
+  ctx.fillStyle='#151c2b';ctx.fillRect(0,HORIZON,W,H);
+  function local(x,z){
+    x-=eye.x;z-=eye.z;
+    return [cos*x-sin*z,sin*x+cos*z];
+  }
+  // Clip the asphalt, stripes and crosswalks before the perspective divide.
+  function rect(x,z,w,l,color){
+    const points=[local(x,z),local(x+w,z),local(x+w,z+l),local(x,z+l)];
+    let a=points[3];
+    ctx.beginPath();
+    for(const b of points){
+      if((a[1]<1)!==(b[1]<1)){
+        const k=(1-a[1])/(b[1]-a[1]);
+        ctx.lineTo(W/2+FOCAL*(a[0]+k*(b[0]-a[0])),HORIZON+height*FOCAL);
+      }
+      if(b[1]>=1)ctx.lineTo(W/2+FOCAL*b[0]/b[1],HORIZON+height*FOCAL/b[1]);
+      a=b;
+    }
+    ctx.fillStyle=color;ctx.fill();
+  }
+  function sprite(x,z,span,paint){
+    const [side,depth]=local(x,z);
+    if(depth<3||depth>415||Math.abs(side)>W*.51*depth/FOCAL+span)return;
+    const scale=FOCAL/depth;
+    items.push({depth,x:W/2+side*scale,y:HORIZON+height*scale,scale,paint});
+  }
+  const asphalt=currentSeason().id==='rain'?'#1e2330':'#292937';
+  const originX=Math.round(eye.x/blockMetres),originZ=Math.round(eye.z/blockMetres);
+  for(let axis=0;axis<2;axis++){
+    for(let i=-1;i<=1;i++){
+      const center=((axis?originZ:originX)+i)*blockMetres;
+      const road=(a,b,w,l,col)=>axis?rect(b,center+a,l,w,col):rect(center+a,b,w,l,col);
+      const start=((axis?originX:originZ)-2)*blockMetres;
+      road(-16,start,32,blockMetres*4,asphalt);
+    }
+  }
+  for(let axis=0;axis<2;axis++){
+    for(let i=-1;i<=1;i++){
+      const center=((axis?originZ:originX)+i)*blockMetres;
+      for(let j=-2;j<2;j++){
+        const start=((axis?originX:originZ)+j)*blockMetres;
+        const [side,depth]=axis?local(start+130,center):local(center,start+130);
+        if(depth< -135||depth>540||Math.abs(side)>Math.max(0,depth+130)*W/FOCAL*.54+160)continue;
+        const strip=(a,b,w,l,col)=>axis?rect(start+b,center+a,l,w,col):rect(center+a,start+b,w,l,col);
+        for(const sign of [-1,1]){
+          strip(sign*15.4,17,.22,226,'#e0dfdf');
+          strip(sign*.18,17,.12,226,'#ebc276');
+          for(let b=22;b<237;b+=12)strip(sign*7.2,b,.17,5,'#a8adbb');
+          for(let b=30;b<240;b+=25){
+            const cross=center+sign*19,along=start+b;
+            sprite(axis?along:cross,axis?cross:along,3,drawCityLamp);
+          }
+        }
+        for(const b of [17,240]){
+          strip(-15,b===17?21:238.6,30,.4,'#f5f4e7');
+          for(let a=-14;a<15;a+=1.65)strip(a,b,.85,3,'#cbced6');
+        }
+      }
+    }
+  }
+  const c=race.city,p=race.player,job=race.taxi;
+  if(job&&c.path.length===1){
+    const a=cityPose(job.target-3000,.32),b=cityPose(job.target+3000,.92);
+    const w=b.x-a.x,l=b.z-a.z;
+    rect(a.x,a.z,w,l,job.loaded?'#4fffe950':'#ffd04466');
+    const dx=c.heading%2?0:w*.04,dz=c.heading%2?l*.04:0;
+    rect(a.x,a.z,dx||w,dz||l,'#fff4b1');
+    rect(a.x+(dx?w-dx:0),a.z+(dz?l-dz:0),dx||w,dz||l,'#fff4b1');
+  }
+  // Fixed towers around the perimeter of each city block.
+  for(let i=originX-2;i<=originX+1;i++)for(let j=originZ-2;j<=originZ+1;j++){
+    for(let a=0;a<8;a++)for(let b=0;b<8;b++){
+      if(a&&b&&a!==7&&b!==7)continue;
+      const seed=Math.abs((i*8+a)*79+(j*8+b)*31);
+      sprite(i*260+32+a*28,j*260+32+b*28,14,(depth,s)=>{
+        const h=46+(seed*43%85);
+        ctx.globalAlpha=1-.86*smoothstep(100,405,depth);
+        ctx.drawImage(cityFacade(seed%6),-14*s,-h*s,28*s,h*s);
+      });
+    }
+  }
+  for(const v of race.road.traffic){
+    if(v.total<p.total-650)continue;
+    const pos=cityPose(v.total,v.x);
+    sprite(pos.x,pos.z,4,(depth,s)=>drawTraffic(v,{cx1:-16*s*v.x,hw1:16*s,y1:0,fog:smoothstep(110,380,depth)}));
+  }
+  for(const signal of [citySignal(p.total),c.previousSignal&&citySignal(c.line-crossingGap-1)]){
+    if(!signal)continue;
+    const prev=signal.index<c.index;
+    const node=cityNodes[prev?c.from:c.next],yaw=(prev?c.previousSignal.heading:c.heading)*Math.PI/2;
+    const x=node.x*blockMetres+Math.sin(yaw)*18,z=-node.y*blockMetres+Math.cos(yaw)*18;
+    const facing=Math.cos(yaw-eye.yaw);
+    if(facing<.55)continue;
+    const visibility=smoothstep(.55,.95,facing);
+    // Project both supports independently so the near one stays on the sidewalk.
+    const supports=[-17,17].map(side=>local(x+Math.cos(yaw)*side,z-Math.sin(yaw)*side));
+    if(supports.some(([,depth])=>depth<2))continue;
+    const endpoints=supports.map(([l,d])=>[W/2+FOCAL*l/d,HORIZON+(height-10)*FOCAL/d]);
+    ctx.save();
+    ctx.globalAlpha=visibility*smoothstep(6,14,Math.min(...supports.map(s=>s[1])));
+    ctx.strokeStyle='#737e8a';
+    ctx.lineWidth=Math.max(1,.64*FOCAL/(supports[0][1]+supports[1][1]));
+    ctx.beginPath();ctx.moveTo(...endpoints[0]);ctx.lineTo(...endpoints[1]);ctx.stroke();
+    for(let i=0;i<2;i++){
+      const [sx,sy]=endpoints[i],depth=supports[i][1];
+      ctx.lineWidth=Math.max(1,.3*FOCAL/depth);
+      ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(sx,sy+10*FOCAL/depth);ctx.stroke();
+    }
+    ctx.restore();
+    sprite(x,z,17,(depth,s)=>{
+      ctx.globalAlpha=smoothstep(6,14,Math.min(...supports.map(p=>p[1])))*visibility;
+      ctx.scale(s,s);
+      ctx.fillStyle='#090e1a';ctx.fillRect(-4,-10.6,8,2.7);
+      for(let i=0;i<3;i++){
+        ctx.fillStyle=signal.color===2-i?signal.ink:'#30343e';
+        ctx.beginPath();ctx.arc((i-1)*2.4,-9.3,.82,0,TAU);ctx.fill();
+      }
+      ctx.fillStyle='#155261';ctx.fillRect(5,-9.7,9,2.2);
+      ctx.fillStyle='#fff';ctx.font='bold 1.35px sans-serif';ctx.textAlign='center';ctx.fillText(signal.name,9.5,-8.1,8);
+    });
+  }
+  items.sort((a,b)=>b.depth-a.depth);
+  for(const it of items){
+    ctx.save();ctx.translate(it.x,it.y);it.paint(it.depth,it.scale);ctx.restore();
+  }
+}
+function drawCityLamp(depth,s){
+  ctx.fillStyle='#566070';ctx.fillRect(-.1*s,-8*s,.2*s,8*s);
+  ctx.fillStyle='#ffe5a2';ctx.fillRect(-.48*s,-8.2*s,.96*s,.32*s);
+  const light=ctx.createRadialGradient(0,-8*s,0,0,-8*s,2.5*s);
+  light.addColorStop(0,'#ffd08a73');light.addColorStop(1,'#ffc37600');
+  ctx.fillStyle=light;ctx.fillRect(-2.5*s,-10.5*s,5*s,5*s);
+}
+
+// One door cycle per stop. Keep the original jobs intact until the door latches.
+function beginBoarding(){
+  const stops=race.city.stops,people=[];
+  for(const stop of stops){
+    if(stop.node!==stops[0].node)break;
+    for(let n=0;n<stop.job.people;n++)people.push(stop.drop);
+  }
+  people.sort((a,b)=>Number(b)-Number(a));
+  const close=1.58+(people.length-1)*.56;
+  race.boarding={time:0,people,close,duration:close+.64};
+  race.player.speed=0;race.player.steer=0;race.player.visualSteer=0;
+  cancelCruise();resetInputs();foldPhone(true);
+  $('#curbScene').hidden=false;
+  drawBoarding(race.boarding);
+}
+function hideBoarding(){
+  $('#curbScene').hidden=true;
+  if(race)race.boarding=null;
+}
+function boardingLabel(scene){
+  const {time,people,close}=scene;
+  if(time<.68)return '正在开门';
+  if(time>=close)return time>close+.42?'车门已关好':'正在关门';
+  return people[Math.min(people.length-1,Math.floor((time-.68)/.56))]?'乘客下车':'乘客上车';
+}
+function drawBoarding(scene){
+  const {time,people,close,duration}=scene;
+  const canvas=$('#curbView'),c=canvas.getContext('2d');
+  const {car,paint}=race.player,art=CAR_ART[car.id];
+  const open=smoothstep(.28,.77,time)*(1-smoothstep(close,close+.42,time));
+  $('#curbScene').style.opacity=Math.min(1,time*8,(duration-time)*8);
+  c.setTransform(2,0,0,2,0,0);
+  const wall=c.createLinearGradient(0,0,0,384);
+  wall.addColorStop(0,'#080f20');wall.addColorStop(.62,'#253349');wall.addColorStop(1,'#101525');
+  c.fillStyle=wall;c.fillRect(0,0,768,384);
+  for(let k=0;k<9;k++){
+    const x=k*94-32;
+    c.fillStyle='#0c1929';c.fillRect(x,80,89,174);
+    c.fillStyle=k%3?'#ffd69d25':'#5be6fd29';c.fillRect(x+6,86,76,159);
+    c.fillStyle='#fcd69938';c.fillRect(x+18,93,50,3);
+  }
+  c.fillStyle='#121825';c.fillRect(0,254,768,130);
+  c.fillStyle='#586575';c.fillRect(0,259,768,3);
+  c.fillStyle='#89ffe1';c.fillRect(0,75,768,2);
+  c.font='bold 23px sans-serif';c.fillText(cityNames[race.city.stops[0].node],30,47);
+  c.font='bold 17px sans-serif';c.textAlign='right';c.fillText(boardingLabel(scene)+'  ·  '+people.length+' 人',738,45);c.textAlign='left';
+  c.fillStyle='#233141';c.fillRect(0,332,768,52);
+  c.fillStyle='#8ca4b8';c.fillRect(0,332,768,3);
+  c.fillStyle='#89ffe1';c.fillRect(0,332,768*time/duration,3);
+  const scale=1.1;
+  drawCarSide(c,car,paint,427,310,scale,0);
+  c.save();c.translate(427,310);c.scale(scale*(art.sideScale||1),scale*(art.sideScale||1));
+  const tall=art.rail||car.shape==='suv'||car.shape==='van';
+  const top=tall?-176:car.id==='polo15'?-153:-138;
+  const hinge=art.axle?64:-28,edge=art.axle?-48:-109,mid=tall?-111:-99;
+  const panel=`M${hinge} -31 H${edge+24} Q${edge} -62 ${edge} ${mid} L${edge+6} ${top+6} Q${edge+26} ${top} ${hinge} ${top}Z`;
+  if(open>0){
+    ink(c,panel,'#090e1b','#e1edff',2);
+    c.save();c.clip(new Path2D(panel));
+    c.fillStyle='#3d3841';c.fillRect(edge,top,hinge-edge,20);
+    c.fillStyle='#ffda95';c.fillRect(hinge-42,top+6,22,3);
+    ink(c,`M${edge+8} -45 V-117 Q${edge+17} -130 ${edge+26} -119 L${edge+32} -75 H${hinge-4} V-47Z`,'#373e52','#717689',2);
+    c.restore();
+  }
+  for(let i=0;i<people.length;i++){
+    const drop=people[i],t=time-i*.56;
+    const progress=smoothstep(.69,1.51,t);
+    const inside=drop?1-progress:progress;
+    if(inside>=1||t<-.2)continue;
+    const approach=smoothstep(-.18,.33,t);
+    const walk=drop?progress:1-approach;
+    const x=edge-39-105*walk+(hinge-edge)*.88*inside;
+    const reach=!drop&&i===0?smoothstep(.08,.3,t)*(1-smoothstep(.45,.78,t)):0;
+    c.save();
+    c.globalAlpha=(1-smoothstep(.72,1,inside))*smoothstep(-.2,.13,t)*(drop?1-smoothstep(1.32,1.64,t):1);
+    c.translate(x,16-54*inside);
+    c.scale(drop?-1:1,1-.34*inside);
+    drawRider(c,i,walk,inside,reach,open);
+    c.restore();
+  }
+  if(open>0){
+    c.save();
+    c.translate(hinge,0);
+    c.transform(1-.65*open,-.28*open,0,1,0,0);
+    c.translate(-hinge,0);
+    const metal=c.createLinearGradient(0,mid,0,-28);
+    metal.addColorStop(0,shade(paint.body,.32));metal.addColorStop(.35,paint.body);metal.addColorStop(1,shade(paint.body,-.55));
+    ink(c,panel,metal,'#101728',3);
+    ink(c,`M${edge+5} ${mid} L${edge+10} ${top+10} L${hinge-5} ${top+5} V${mid}Z`,'#203449','#9eadc0',2);
+    c.fillStyle='#d7e5ff';c.fillRect(edge+14,mid+13,15,3);
+    c.fillStyle='#ff593f';c.fillRect(edge+13,-60,5,8);
+    c.restore();
+  }
+  c.restore();
+}
+function drawRider(c,index,walk,inside,reach,open){
+  const jacket=['#f3a84f','#48c8bf','#a399ff','#ff8492','#60abed','#c8dc85'][index%6];
+  const stride=Math.sin(walk*Math.PI*4)*15;
+  c.lineJoin='round';c.lineCap='round';
+  function limb(points,width,color){
+    c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
+    c.lineWidth=width;c.strokeStyle=color;c.stroke();
+  }
+  for(const sign of [-1,1]){
+    const foot=stride*sign+inside*15;
+    limb([[sign*7,-82],[foot*.6+6,-44-inside*16],[foot,-7]],15,sign<0?'#1b2338':'#354560');
+    limb([[foot-4,-5],[foot+9,-5]],8,'#d8e1eb');
+  }
+  c.translate(0,-79);c.rotate(.44*inside+.09*reach);
+  ink(c,'M-18 0 L-16 -58 Q-14 -76 6 -74 Q21 -71 18 -42 L19 0Z',jacket,'#151b2a',2);
+  ink(c,'M-15 -56 Q-35 -58 -30 -16 L-16 -14Z','#263347','#64728a',2);
+  ink(c,'M-6 -70 L-7 -82 Q-17 -104 2 -108 Q19 -108 16 -91 L19 -85 L15 -84 Q15 -74 7 -76 L7 -70Z','#edb58d');
+  ink(c,'M-8 -80 Q-23 -94 -12 -106 Q-1 -119 18 -105 L15 -98 L1 -98 L-4 -86Z','#202435');
+  const handX=12+reach*(40+open*37),handY=-7-reach*(21-open*22);
+  limb([[-2,-59],[handX*.42,-31],[handX,handY]],12,shade(jacket,-.18));
+  limb([[handX,handY],[handX+4,handY]],8,'#eeb68c');
+}
+
+function drawTaxiStop(projection){
+  if(race.city.path.length>1)return;
+  const center=CAM_BACK+taxiDistance()*UNITS_PER_METER;
+  const radius=30*UNITS_PER_METER;
+  for(const segment of projection.list){
+    if(segment.d2<center-radius||segment.d1>center+radius||segment.y1<=segment.y2)continue;
+    offsetQuad(segment,.32,.92,race.taxi.loaded?'#4fffe956':'#ffd04466');
+    offsetQuad(segment,.32,.34,'#fff7cd');
+    offsetQuad(segment,.9,.92,'#fff7cd');
+  }
+}
+$('#taxiStart').onclick=()=>{
+  if(state!=='menu')return;
+  if(!taxiShift){
+    previousGarage={selectedIndex,selectedLivery,mode:$('.mode-btn.on')};
+    $('#freeBtn').click();
+    taxiShift=true;
+    garage=familyGarage;
+    selectedIndex=lifeCar;
+    selectedLivery=0;
+  }else{
+    taxiShift=false;
+    garage=fullGarage;
+    selectedIndex=previousGarage.selectedIndex;
+    selectedLivery=previousGarage.selectedLivery;
+    previousGarage.mode?.click();
+  }
+  buildTrack();applyTrackUI();
+  document.body.classList.toggle('life-mode',taxiShift);
+  $('#taxiStart').textContent=taxiShift?'切换到夜城驾驶':'切换到夜城人生';
+  $('#taxiStart').setAttribute('aria-pressed',String(taxiShift));
+  $('.hero-title h1 span').textContent=taxiShift?'人生':'驾驶';
+  $('.garage-head span').textContent=taxiShift?'NIGHT SHIFT / 家用车库':'NEON GARAGE / 夜城车库';
+  $('#startBtn span').textContent=taxiShift?'开始出车':'进入赛道';
+  lifeSummary();
+  buildCards();
+  updateMenuSelection(true);
+  updateModeUI();
+  $('#taxiStart').blur();
+};
 function startRace() {
+  hideBoarding();
+  $('#cityLight').textContent='';
+  $('#turnPick').hidden=true;
+  if(taxiShift&&!previewCar()){openFleetShop('new');return}
+  if(taxiShift&&ownedCar().health<30&&ownedCar().uid!==1){openFleetShop('service');return}
+  if(taxiShift)saveLife();
+  $('#assistStatus').textContent='';
+  $('#assistStatus').classList.remove('alert');
+  $('#cruiseControl').hidden=!taxiShift||!ownedCar().parts.includes('cruise');
+  $('#cruiseControl').textContent='定速巡航';
+  $('#cruiseControl').classList.remove('on');
+  phone.hidden=!taxiShift;
+  document.body.classList.toggle('on-duty',taxiShift);
   clipFrames.length=0;
   $('#replayBtn').disabled=true;
   setCamera(prefs.camera||0);
@@ -4166,6 +5268,12 @@ function startRace() {
     ui.bestLap.parentElement.firstChild.nodeValue='最高时速 ';
     $('#posLabel').textContent='里程 · KM';
     $('#raceClass').textContent='FREE DRIVE';
+    if(taxiShift){
+      $('#posLabel').textContent='账户余额';
+      $('#raceClass').textContent='NIGHT TAXI';
+
+      updateHud();
+    }
     updateHud(); updateMapDots(); return;
   }
   state = 'countdown';
@@ -4259,19 +5367,19 @@ function advanceDrag(car, oldSpeed, dt) {
 const highwayLanes=[-.675,-.225,.225,.675];
 const trafficColors=['#d4dae3','#4e88a6','#e6ae50','#bd424c','#838b9d','#72ae9c'];
 function setupHighway(){
-  const density=race.free ? +$('#freeFlow').value-1 : flow%3;
+  const density=taxiShift?1:race.free ? +$('#freeFlow').value-1 : flow%3;
   const record=load(highwayKey(),{});
   race.player.x=.225;
   race.road={
     traffic:[],lives:3,bonus:0,chain:0,until:0,near:0,record,
-    spacing:[190,126,85][density]*UNITS_PER_METER,
+    spacing:(taxiShift?82:[190,126,85][density])*UNITS_PER_METER,
     lanes:highwayLanes.map((x,i)=>({
-      x,front:0,speed:(!race.free&&flow>=3&&i<2?-1:1)*[85,76,65,52][i]*UNITS_PER_METER/3.6
+      x,front:0,speed:(!race.free&&flow>=3&&i<2?-1:1)*(taxiShift?[72,61,50,38]:[85,76,65,52])[i]*UNITS_PER_METER/3.6
     }))
   };
   for(const i of [0,1,2,3]){
     const lane=race.road.lanes[i];
-    lane.front=([215,125,165,280][i])*UNITS_PER_METER;
+    lane.front=(taxiShift?[94,49,72,114]:[215,125,165,280])[i]*UNITS_PER_METER;
     addTraffic(lane);
   }
   fillHighway();
@@ -4286,6 +5394,14 @@ function addTraffic(lane){
 function fillHighway(){
   const h=race.road, horizon=race.player.total+390*UNITS_PER_METER;
   for(const lane of h.lanes){
+    if(taxiShift){
+      const player=race.player;
+      const behind=player.total-54*UNITS_PER_METER;
+      if(lane.speed>player.speed&&Math.abs(player.x-lane.x)>.35&&
+         !h.traffic.some(vehicle=>Math.abs(vehicle.x-lane.x)<.34&&Math.abs(vehicle.total-behind)<h.spacing)){
+        addTraffic({...lane,front:behind});
+      }
+    }
     while(lane.front<horizon){
       lane.front+=h.spacing*(.82+Math.random()*.42);
       // Stagger rows so a newly generated group always leaves an escape lane.
@@ -4295,7 +5411,7 @@ function fillHighway(){
   }
 }
 function highwayScore(){return Math.floor(race.player.total/UNITS_PER_METER/10)+race.road.bonus;}
-function highwayKm(){return (race.player.total/UNITS_PER_METER/1000).toFixed(2);}
+function highwayKm(){return (Math.max(0,race.player.total)/UNITS_PER_METER/1000).toFixed(2);}
 function trafficLength(v){return v.type==='car'?450:v.type==='truck'?650:800}
 function stepHighway(dt,oldTotal,oldX){
   const h=race.road,p=race.player;
@@ -4314,6 +5430,17 @@ function stepHighway(dt,oldTotal,oldX){
     }
     v.x+=clamp(v.aim-v.x,-dt*.29,dt*.29);
     v.speed+=(v.cruise*(v.braking>race.time?.63:1)-v.speed)*Math.min(1,dt*2);
+    if(taxiShift){
+      const signal=citySignal(v.total);
+      let space=signal.color===2||signal.color===1&&signal.distance>10?signal.line-v.total-320:Infinity;
+      for(const other of h.traffic){
+        if(other===v||other.total<=v.total||Math.abs(other.x-v.x)>.34)continue;
+        space=Math.min(space,other.total-v.total-trafficLength(other)-240);
+      }
+      if(p.total>v.total&&Math.abs(p.x-v.x)<.34)space=Math.min(space,p.total-v.total-760);
+      const safe=Math.sqrt(Math.max(0,space)*1350);
+      if(v.speed>safe){v.speed=safe;v.braking=race.time+.15}
+    }
     v.total+=v.speed*dt;
   }
   // Resolve nearby blockers first. Scoring and damage cooldowns never disable contact.
@@ -4344,6 +5471,10 @@ function stepHighway(dt,oldTotal,oldX){
         p.speed=Math.min(p.speed,Math.max(0,v.speed));
         if(closing)v.speed=0;
       }else if(rear){
+        if(p.reversing){
+          p.total=Math.min(oldTotal,Math.max(p.total,v.lastZ+halfLength));
+          p.speed=0;
+        }
         v.total=Math.min(v.total,p.total-halfLength);
         v.speed=Math.min(v.speed,p.speed);
         v.braking=race.time+.25;
@@ -4358,6 +5489,8 @@ function stepHighway(dt,oldTotal,oldX){
       }
       const first=!v.contact;
       v.contact=true;v.scored=true;
+      if(taxiShift&&first&&!rear&&p.bumpCd<=0)fineLife('车辆碰撞',30);
+      if(taxiShift&&race.cruiseSpeed)cancelCruise();
       if(!first||p.bumpCd>0)continue;
       if(!race.free) h.lives--;
       h.chain=0;h.until=0;
@@ -4434,10 +5567,68 @@ function snowContact(car,from,fromX){
   }
   return false;
 }
+function cancelCruise(){
+  race.cruiseSpeed=0;
+  $('#cruiseControl').classList.remove('on');
+  $('#cruiseControl').textContent='定速巡航';
+}
+function toggleCruise(){
+  if(!taxiShift||state!=='racing'||!ownedCar().parts.includes('cruise'))return;
+  if(race.cruiseSpeed){cancelCruise();return}
+  const speed=Math.round(race.player.speed/SPEED_SCALE);
+  if(speed<20){showToast('定速巡航','车速达到 20 km/h 后再开启');return}
+  race.cruiseSpeed=speed*SPEED_SCALE;
+  $('#cruiseControl').textContent='取消巡航';
+  $('#cruiseControl').classList.add('on');
+  tools24.classList.remove('expanded');
+}
+$('#cruiseControl').onclick=toggleCruise;
+function assistDriver(cmd){
+  const driver=race.player,parts=ownedCar().parts;
+  let danger=false,warning=false;
+  if(parts.includes('warning')||parts.includes('aeb')){
+    for(const car of race.road.traffic){
+      const closing=driver.speed-car.speed;
+      if(closing<=0||car.total<=driver.total||Math.abs(car.x-driver.x)>(car.type==='car'?.30:.33))continue;
+      const gap=car.total-driver.total-trafficLength(car);
+      if(gap<closing*2.3+300)warning=true;
+      if(gap<closing*1.05+220)danger=true;
+    }
+  }
+  const braking=danger&&parts.includes('aeb');
+  if(braking){cmd.gas=false;cmd.brake=true}
+  if(race.cruiseSpeed&&(cmd.brake||driver.offroad>.12))cancelCruise();
+  if(race.cruiseSpeed&&!cmd.gas){
+    cmd.gas=true;
+    cmd.limit=race.cruiseSpeed;
+  }
+  const status=$('#assistStatus');
+  const alert=braking||warning&&parts.includes('warning');
+  const message=braking?'AEB · 紧急制动':alert?'注意前车':race.cruiseSpeed?`巡航 ${Math.round(race.cruiseSpeed/SPEED_SCALE)} km/h`:`限速 ${driver.car.top} km/h`;
+  if(status.textContent!==message){status.textContent=message;status.classList.toggle('alert',alert)}
+  race.autoBrake=braking;
+}
 function updateRace(dt) {
   if (!race) return;
   const p = race.player;
+  if(taxiShift&&race.boarding){
+    driveTaxi(dt);updateHud();return;
+  }
   const cmd = getInput();
+  const wantsReverse=cmd.reverse&&!cmd.gas&&!cmd.brake;
+  if(!p.speed)p.reversing=wantsReverse;
+  if(cmd.reverse||p.reversing){
+    if(race.cruiseSpeed)cancelCruise();
+    cmd.nitro=false;
+    if((cmd.reverse&&!p.reversing)||(cmd.gas&&p.reversing))cmd.brake=true;
+    cmd.gas=false;
+  }
+  if(taxiShift&&!p.reversing)assistDriver(cmd);
+  if(p.reversing){
+    race.autoBrake=false;
+    if(taxiShift)$('#assistStatus').textContent='R · 倒车中';
+  }
+  mirror24.hidden=!(p.reversing||aux.mirror);
   const oldSpeed = p.speed;
   const oldTotal=p.total,oldX=p.x;
   if(race.highway || race.free || race.timeTrial) cmd.smoke=false;
@@ -4514,6 +5705,7 @@ function updateRace(dt) {
   // Longitudinal physics. Off-track grip falls away progressively instead of
   // hitting a binary speed wall the instant a tyre touches the grass.
   let top = p.maxSpeed * (p.nitroActive ? 1.19 : 1);
+  if(cmd.limit)top=Math.min(top,cmd.limit);
   top *= 1 - p.offroad * .52;
   let shiftRate = 1;
   if (manualTrans) {
@@ -4521,7 +5713,9 @@ function updateRace(dt) {
     top = Math.min(top, gearMax);
     shiftRate = p.speed > gearMax * .92 ? .7 : 1.08;
   }
-  if (cmd.gas) {
+  if(p.reversing){
+    p.speed=wantsReverse?Math.min(18*SPEED_SCALE,p.speed+620*dt):Math.max(0,p.speed-1000*dt);
+  }else if (cmd.gas) {
     const rate = dragRate(p.car) * (1+.06*(p.car.mods?.turbo||0)) * (1+.08*(p.car.mods?.engine||0)) * shiftRate * (race.drag ? p.maxSpeed / top : 1) * (p.nitroActive ? 1.35 : 1);
     p.speed += (top - p.speed) * (1 - Math.exp(-rate * (dt + .5 * boostTime)));
     // Reach the actual limiter, including the 100 km/h MINI EV's timing gate.
@@ -4535,19 +5729,21 @@ function updateRace(dt) {
   p.speed = clamp(p.speed, 0, p.maxSpeed * (p.nitroActive ? 1.19 : 1));
 
   // Steering & centrifugal push
-  const steerIn = !race.drag && finger ? clamp(wheelAxis*prefs.steering/100,-1,1) : (cmd.right ? 1 : 0) - (cmd.left ? 1 : 0);
+  const rawSteer = !race.drag && finger ? clamp(wheelAxis*prefs.steering/100,-1,1) : (cmd.right ? 1 : 0) - (cmd.left ? 1 : 0);
+  const steerIn=p.reversing?-rawSteer:taxiShift?citySteer(rawSteer,dt):rawSteer;
   const response=!steerIn&&!finger&&document.body.classList.contains('touch-mode')?prefs.returnSpeed/100:1;
   p.steer += (steerIn - p.steer) * (1 - Math.exp(-11 * response * dt));
   const onSnow=currentSeason().id==='winter'&&!race.drag&&!insideTunnel();
   const grip = p.car.grip*(onSnow ? .95 : 1);
-  const steerSpeed = 1.92 * (.52 + .48 * grip) * (.42 + .58 * Math.min(1, speedRatio));
+  const rolling=clamp(p.speed/(16*SPEED_SCALE),0,1);
+  const steerSpeed = rolling * 1.92 * (.52 + .48 * grip) * (.42 + .58 * Math.min(1, speedRatio));
   p.x += p.steer * steerSpeed * dt * (1 - p.offroad * .32)*(p.car.drive==='后驱'?1.04:p.car.drive==='四驱'?1.02:1);
   p.x -= segNow.curve * Math.pow(Math.min(1.18, speedRatio), 2) * (.88 * (1.58 - grip)) * dt;
-  if (currentSeason().id === 'autumn' && p.offroad > .03) {
+  if (p.speed > 0 && currentSeason().id === 'autumn' && p.offroad > .03) {
     p.x += Math.sin(p.total * .012 + worldTime * 2.7) * p.offroad * .55 * dt;
     p.speed -= p.speed * .08 * p.offroad * dt;
   }
-  if (!race.highway && !p.finished && currentTrack().noRail && Math.abs(p.x) > 1.12) {
+  if (!taxiShift && !race.highway && !p.finished && currentTrack().noRail && Math.abs(p.x) > 1.12) {
     p.total = 0;
     p.lap = 1;
     p.lapTimes = [];
@@ -4566,8 +5762,13 @@ function updateRace(dt) {
     sfx.crash();
   }
   p.x = race.highway ? clamp(p.x,-.77,.77) : clamp(p.x, -2.35, 2.35);
-  p.visualSteer += (p.steer + segNow.curve * .055 - p.visualSteer) * Math.min(1, dt * 6);
-  if (race.drag) advanceDrag(p,oldSpeed,dt);
+  p.visualSteer += ((p.steer + segNow.curve * .055)*rolling - p.visualSteer) * Math.min(1, dt * 6);
+  if(p.reversing){
+    // Do not undo a committed intersection, count an extra lap or cross the start grid backwards.
+    const floor=taxiShift?race.city.line-crossingGap+1:race.free?-firstLine:0;
+    p.total=Math.max(floor,p.total-(oldSpeed+p.speed)*dt*.5);
+    if(p.total===floor)p.speed=0;
+  }else if (race.drag) advanceDrag(p,oldSpeed,dt);
   else if(race.highway) p.total+=(oldSpeed+p.speed)*.5/SPEED_SCALE/3.6*UNITS_PER_METER*dt;
   else p.total += p.speed * dt;
 
@@ -4590,13 +5791,15 @@ function updateRace(dt) {
 
   // AI rivals
   if(race.free){
-    p.lap=1+Math.floor(p.total/TOTAL_LEN);
+    p.lap=1+Math.floor(Math.max(0,p.total)/TOTAL_LEN);
     race.peak=Math.max(race.peak,p.speed/SPEED_SCALE);
   }
   if(race.road){
     stepHighway(dt,oldTotal,oldX);
+    if(taxiShift){cityRules(oldTotal);driveTaxi(dt)}
     if(state==='finished')return;
   }
+  race.odometer=(race.odometer||0)+Math.abs(p.total-oldTotal);
   for (const r of race.rivals) {
     if (r.finished) continue;
     if (race.drag) {
@@ -4946,6 +6149,10 @@ function resumeRace() {
 }
 
 function quitToMenu() {
+  if(taxiShift){saveLife();lifeSummary()}
+  hideBoarding();
+  phone.hidden=true;
+  document.body.classList.remove('on-duty');
   setCamera(0);
   recordRun(true);
   refreshProfile();
@@ -5110,7 +6317,7 @@ function updateHud() {
   p.pos = pos;
   const totalCars = race.rivals.length + 1;
   ui.speedVal.textContent = fmtSpeed(kmh);
-  ui.gearVal.textContent = p.speed < 110
+  ui.gearVal.textContent = p.reversing?'R':p.speed < 110
     ? 'N'
     : String(manualTrans ? clamp(p.gear, 1, 7) : Math.min(7, 1 + Math.floor(ratio * 6.2)));
   ui.speedArc.style.strokeDashoffset = String(clamp(100 - ratio * 100, 0, 100));
@@ -5119,10 +6326,25 @@ if(race.free){
     ui.posGap.textContent=currentSeason().name;
     ui.raceProgress.style.width=(p.total%TOTAL_LEN/TOTAL_LEN*100)+'%';
     ui.progressLabel.textContent=currentTrack().name;
-    if(ui.mapLaps) ui.mapLaps.textContent='FREE DRIVE';
+    if(ui.mapLaps) ui.mapLaps.textContent=taxiShift?'TAXI':'FREE DRIVE';
     ui.raceTime.textContent=fmtTime(race.time);
     ui.lapTime.textContent=Math.round(p.total/UNITS_PER_METER*3.6/Math.max(.001,race.time))+' km/h';
     ui.bestLap.textContent=Math.round(race.peak)+' km/h';
+    if(taxiShift&&!race.taxi){
+      ui.lapNow.textContent=race.offer?'有新订单':modes[race.city.mode];
+      ui.posNow.textContent='¥'+taxiBalance.cash;
+      ui.posGap.textContent=`余 ${freeSeats()} 座 · 已送 ${taxiBalance.orders} 单`;
+      ui.progressLabel.textContent=race.offer?'手机查看订单':race.city.mode?'等待派单':'自由探索';
+      ui.raceProgress.style.width='0%';
+    }else if(race.taxi){
+      const job=race.taxi,remaining=taxiDistance();
+      ui.lapNow.textContent=(job.personal?'前往 ':job.loaded?'送至 ':'接客 ')+(job.loaded?job.destination:job.pickup);
+      ui.posNow.textContent='¥'+taxiBalance.cash;
+      ui.posGap.textContent=`余 ${freeSeats()} 座 · ${race.city.jobs.length} 单`;
+      ui.progressLabel.textContent=race.city.path.length>1?`距${job.destination} ${Math.ceil(remaining)} 米`:remaining>30?`${Math.ceil(remaining)} m · ${remaining<120?'减速靠右':'右侧停车'}`:
+        race.boarding?boardingLabel(race.boarding):job.hold>0?`停稳 ${(1.5-job.hold).toFixed(1)} 秒`:p.x<.32?'向右靠边 →':p.x>.92?'← 回到停车区':'刹车至 5 km/h 以下';
+      ui.raceProgress.style.width=100*(race.boarding?race.boarding.time/race.boarding.duration:job.hold?job.hold/1.5:clamp(1-remaining/(job.loaded?job.meters:200),0,1))+'%';
+    }
   } else
   if(race.highway){
     const h=race.road;
@@ -5194,6 +6416,7 @@ if(race.free){
 }
 
 function updateMapDots() {
+  if(taxiShift)return;
   if (!race || race.highway || !routePoints) return;
   const list = [race.player, ...race.rivals];
   list.forEach((e, i) => {
@@ -5359,6 +6582,7 @@ function buildProjection(sceneTotal, sceneX) {
     bend += bendV;
     bendV += seg.curve * CURVE_K;
     const b2 = bend;
+
     raw.push({ seg, d1, d2, b1, b2 });
   }
   // Sample the road's bend at the player's exact sub-segment distance.
@@ -5441,12 +6665,12 @@ function offsetQuad(p, o1, o2, fill) {
 function drawRoad(proj) {
   const list = proj.list;
   const sid = currentSeason().id;
-  const noRail = !highwayMode && !!currentTrack().noRail;
+  const noRail = !taxiShift && !highwayMode && !!currentTrack().noRail;
   const asphaltCol = sid === 'winter' ? '#2a3037' : sid === 'rain' ? '#1b202b' : '#242233';
 
   // A solid base prevents a gap of raw page background on crests and during
   // the countdown; the original segmented bands are drawn on top.
-  const coast24=!highwayMode&&!dragMode&&trackIndex===4;
+  const coast24=!taxiShift&&!highwayMode&&!dragMode&&trackIndex===4;
   const baseGround = coast24?'#164566':noRail
     ? '#0d1116'
     : sid === 'winter'
@@ -5464,7 +6688,7 @@ function drawRoad(proj) {
     if (p.d2 < 70) continue;
     const idx = p.seg.i;
     const band = ((idx >> 2) & 1) === 0;
-    const grassDark = !highwayMode&&!dragMode&&trackIndex===7&&sid!=='winter'?(band?'#542d32':'#593236'):coast24?(band?'#184f6f':'#1b5979'):noRail
+    const grassDark = taxiShift?(band?'#181e2d':'#171d2a'):!highwayMode&&!dragMode&&trackIndex===7&&sid!=='winter'?(band?'#542d32':'#593236'):coast24?(band?'#184f6f':'#1b5979'):noRail
       ? (band ? '#0d1116' : '#1a2a31')
       : sid === 'winter'
         ? (band ? '#1a2329' : '#31454d')
@@ -5555,6 +6779,7 @@ function drawRoad(proj) {
       offsetQuad(p, -.006, .006, `rgba(255,205,110,${.52 * fade})`);
     }
     // start / finish checker (and summit finish on climb maps)
+    if(taxiShift)continue;
     if (idx < 4 || (race?.drag && idx >= race.distance / SEG_LEN && idx < race.distance / SEG_LEN + 4) || (currentTrack().climb && idx >= TRACK.length - 1)) {
       const cols = 10;
       for (let cix = 0; cix < cols; cix++) {
@@ -5856,7 +7081,52 @@ function drawMarker(x, baseY, h) {
   }
 }
 
+const cityFacades=new Map();
+function cityFacade(index){
+  if(cityFacades.has(index))return cityFacades.get(index);
+  const canvas=document.createElement('canvas');
+  canvas.width=192;canvas.height=480;
+  const pen=canvas.getContext('2d'),random=mulberry32(702+index);
+  const neon=['#84e8ff','#ffc274','#dfa3ff','#80f8c8','#ff8bb2','#98bfff'][index];
+  pen.fillStyle=['#101c31','#171727','#201831'][index%3];
+  pen.fillRect(0,18,192,462);
+  pen.fillStyle='#070d19';
+  pen.fillRect(0,18,45,462);
+  pen.fillRect(40,6,110,12);
+  pen.fillStyle=neon;pen.fillRect(45,18,147,3);
+  pen.fillRect(185,21,2,428);
+  for(let row=0;row<28;row++){
+    const lit=random()>.22;
+    for(let col=0;col<13;col++){
+      pen.fillStyle=lit&&random()>.43?(random()>.48?neon:'#ffe7b7'):'#31405a';
+      pen.globalAlpha=(col<3?.42:1)*(.28+random()*.6);
+      pen.fillRect(5+col*14,28+row*14,10,7);
+    }
+  }
+  pen.globalAlpha=1;
+  pen.fillStyle='#0a0e18';pen.fillRect(0,424,192,56);
+  pen.fillStyle=neon;pen.fillRect(2,425,188,2);
+  pen.font='bold 14px sans-serif';pen.textAlign='center';
+  pen.fillText(['NIGHT PLAZA','港湾酒店','CITY BANK','夜城百货','METRO 08','星河中心'][index],96,444);
+  for(let col=0;col<8;col++){pen.fillStyle=col%3?'#84684d':'#385574';pen.fillRect(5+col*23,450,20,26)}
+  cityFacades.set(index,canvas);
+  return canvas;
+}
+function addCityBlock(items,segment){
+  if(!taxiShift||segment.d1<1300||segment.d1>34000)return;
+  if(race?.free){
+    const distance=race.player.total-CAM_BACK+segment.d1;
+    if(citySignal(distance-4600).line<distance+1200)return;
+  }
+  const index=segment.seg.i;
+  for(const side of [-1,1]){
+    if((index+(side>0?6:0))%14!==0)continue;
+    const seed=Math.floor(index/14)*13+(side>0?3:0);
+    items.push({kind:'prop',d:segment.d1,p:segment,prop:{type:'tower',side,seed,off:1.55,h:5100+(seed*83%6700)}});
+  }
+}
 function drawProp(p, prop, t) {
+  if(taxiShift&&['tree','palm24','stand','gantry','board','span24','summit'].includes(prop.type))return;
   const dist = p.d1;
   const scale = FOCAL / Math.max(1, dist);
   let alpha = clamp(1 - p.fog * .94, .06, 1);
@@ -5867,6 +7137,16 @@ function drawProp(p, prop, t) {
   if (baseY < -H || baseY > H * 1.3) return;
   if (x < -W * .4 || x > W * 1.4) return;
   const h = prop.h * scale;
+  if(prop.type==='tower'){
+    const width=p.hw1*1.65;
+    const left=prop.side<0?x-width:x;
+    if(left>W||left+width<0||Math.abs(x-W/2)<p.hw1*.85)return;
+    ctx.save();
+    ctx.globalAlpha=alpha*clamp((Math.abs(x-W/2)/W-.04)*10,0,1);
+    ctx.drawImage(cityFacade((prop.seed*17+Math.floor(prop.seed/4))%6),left,baseY-h,width,h);
+    ctx.restore();
+    return;
+  }
   if(prop.type==='span24'){
     ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=highwayMode?'#5b8299':'#b072a9';ctx.lineWidth=Math.max(1,h*.035);
     ctx.beginPath();for(const sign of [-1,1]){const px=p.cx1+sign*1.11*p.hw1;ctx.moveTo(px,baseY);ctx.lineTo(px,baseY-h);ctx.lineTo(p.cx1,baseY-h)}
@@ -5957,6 +7237,7 @@ function drawWorld(proj) {
   if (!race) return;
   const items = [];
   for (const p of proj.list) {
+    addCityBlock(items,p);
     for (const prop of p.seg.props) {
       items.push({ kind: 'prop', d: p.d1, p, prop });
     }
@@ -6232,7 +7513,7 @@ function drawPlayer() {
   const baseY = playerBaseY() + Math.sin(worldTime * 7) * (p.speed / p.maxSpeed) * 1.1 - hoverLift;
   const w = (1500/CAM_BACK)*(race.road ? Math.min(W*.32,FOCAL*ROAD_HALF/1500*.28,H*.42) : W < 760 ? clamp(W * .42, 170, 300) : clamp(W * .315, 280, 540));
   const x = W / 2 + p.visualSteer * 18;
-  const brake = (movie?p.wasBraking:getInput().brake) && p.brakeFailT <= 0;
+  const brake = (movie?p.wasBraking:getInput().brake||race.autoBrake) && p.brakeFailT <= 0;
   const glowColor = p.car.mods?.glow || (p.car.hover ? '#76E7FF' : p.paint.body);
 
   // underglow
@@ -6460,25 +7741,74 @@ function tunnel24(proj){
   }
   ctx.restore();
 }
+function drawCrossings(proj){
+  if(!race.city)return;
+  const first=citySignal(proj.camDist-4400);
+  ctx.save();
+  for(let line=first.line;line-proj.camDist<35000;line+=crossingGap){
+    const depth=line-proj.camDist;
+    const signal=citySignal(line-1);
+    const near=projectVehicle(proj,Math.max(90,depth+600));
+    const far=projectVehicle(proj,depth+3600);
+    if(!near||!far||near.y1<far.y1)continue;
+    ctx.fillStyle='#292b38';ctx.fillRect(0,far.y1,W,near.y1-far.y1);
+    ctx.fillStyle='#d0a85e';ctx.fillRect(0,(far.y1+near.y1)/2,W,Math.max(1,near.hw1*.008));
+    for(const offset of [260,3720]){
+      if(depth+offset<300)continue;
+      const stripe=projectVehicle(proj,depth+offset);
+      if(!stripe)continue;
+      ctx.fillStyle='#d8d9dc';
+      for(let column=-9;column<=9;column++){
+        ctx.fillRect(stripe.cx1+(column*.1-.03)*stripe.hw1,stripe.y1,.06*stripe.hw1,Math.max(1,stripe.hw1*.024));
+      }
+    }
+    if(depth>180){
+      const stop=projectVehicle(proj,depth);
+      if(stop){ctx.fillStyle='#fff';ctx.fillRect(stop.cx1-stop.hw1*.94,stop.y1,stop.hw1*1.88,Math.max(2,stop.hw1*.012))}
+    }
+    const pole=projectVehicle(proj,depth+4000);
+    if(!pole)continue;
+    ctx.save();
+    ctx.translate(pole.cx1,pole.y1);
+    const scale=pole.hw1/160;
+    ctx.scale(scale,scale);
+    ctx.fillStyle='#53586a';ctx.fillRect(161,-95,4,95);ctx.fillRect(-164,-95,4,95);ctx.fillRect(-164,-95,329,4);
+    ctx.fillStyle='#060911';ctx.fillRect(-48,-103,96,32);
+    for(let light=0;light<3;light++){
+      ctx.fillStyle=signal.color===2-light?signal.ink:'#28303e';
+      ctx.beginPath();ctx.arc((light-1)*30,-87,10,0,TAU);ctx.fill();
+    }
+    ctx.fillStyle='#195160';ctx.fillRect(58,-92,92,23);
+    ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.textAlign='center';ctx.fillText(signal.name,104,-75);
+    ctx.restore();
+  }
+  ctx.restore();
+}
 function renderScene(mode) {
   const isMenu = mode === 'menu';
   const sceneTotal = isMenu ? demo.total : race.player.total;
   const sceneX = isMenu ? demo.x : race.player.x;
-  const proj = buildProjection(sceneTotal, sceneX);
+  const cityView=!isMenu&&taxiShift&&race?.city;
+  const proj = cityView?null:buildProjection(sceneTotal, sceneX);
 
   ctx.save();
-  drawBackground(worldTime);
-  drawRoad(proj);
-  tunnel24(proj);
-  if(!isMenu)beam24();
-  if (!isMenu) drawWorld(proj);
-  else drawMenuProps(proj);
+  if(cityView){
+    renderCityView();
+    beam24();
+  }else{
+    drawBackground(worldTime);
+    drawRoad(proj);
+    tunnel24(proj);
+    if(!isMenu)beam24();
+    if (!isMenu) drawWorld(proj);
+    else drawMenuProps(proj);
+  }
   if (!isMenu) {
     drawSpeedFx();
     drawPlayer();
     if(!movie)drawParticles();
     drawWeather();
-    if(aux.mirror)drawRear24();
+    if(aux.mirror||race.player.reversing)drawRear24();
   }
   ctx.restore();
 
@@ -6498,6 +7828,7 @@ function renderScene(mode) {
 function drawMenuProps(proj) {
   const items = [];
   for (const p of proj.list) {
+    addCityBlock(items,p);
     for (const prop of p.seg.props) items.push({ d: p.d1, p, prop });
   }
   items.sort((a, b) => b.d - a.d);
@@ -6582,7 +7913,30 @@ $('#movieSpeed').onclick=e=>{movie.speed=movie.speed===1?.5:movie.speed===.5?2:1
 $('#movieSeek').oninput=e=>{movie.t=Math.min(movie.end,clipFrames[0].t+Number(e.target.value));moviePause(true)};
 $('#movieExit').onclick=exitMovie;
 let nextRender=0,frameSamples=0,sampleStart=0;
+const gate=document.getElementById('rotateGate');
+const portrait=matchMedia('(orientation: portrait)');
+function syncOrientation(){
+  const lock=mobileRender&&portrait.matches;
+  if(lock===gate.open)return;
+  resetInputs();
+  if(lock){
+    gate.showModal();
+    if(race)sfx.engine(0,0,false,false);
+  }else{
+    gate.close();
+    lastFrame=performance.now();
+    requestAnimationFrame(resize);
+  }
+}
+gate.addEventListener('cancel',e=>e.preventDefault());
+window.addEventListener('keydown',e=>{
+  if(gate.open){e.preventDefault();e.stopImmediatePropagation()}
+},true);
+portrait.addEventListener('change',syncOrientation);
+window.addEventListener('pageshow',syncOrientation);
 function frame(ts) {
+  if(navDialog.open&&state==='racing'){lastFrame=ts;requestAnimationFrame(frame);return}
+  if(gate.open){lastFrame=ts;requestAnimationFrame(frame);return}
   const interval=1000/(mobileRender && state==='menu' ? Math.min(30,prefs.fps) : prefs.fps);
   if(ts<nextRender-.5){requestAnimationFrame(frame);return}
   nextRender=(ts-nextRender>=interval?ts:nextRender)+interval;
@@ -6686,7 +8040,7 @@ function bindEvents() {
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', () => setTimeout(resize, 200));
 
-  window.addEventListener('keydown', (e) => { if(modBox.open||gridBox.open||optionsBox.open||club.open)return;
+  window.addEventListener('keydown', (e) => { if(navDialog.open||shop.open||modBox.open||gridBox.open||optionsBox.open||club.open)return;
     const code = e.code;
     if(movie){
       if(code==='Escape')exitMovie();
@@ -6709,6 +8063,14 @@ function bindEvents() {
       return;
     }
     if (code === 'KeyM') { toggleSound(); return; }
+    if(taxiShift&&state==='racing'&&!e.repeat){
+      if(code==='KeyK'){toggleCruise();return}
+      if(code==='KeyU'){race.city.choice=race.city.choice===2?null:2;aux.signal=0;auxDisplay();return}
+      if(code==='KeyV'&&e.shiftKey){showPlanner();return}
+      if(code==='Digit1'){$('#takeFare').click();return}
+      if(code==='Digit2'){$('#skipFare').click();return}
+      if(code==='KeyN'){$('#foldPhone').click();return}
+    }
     if(!e.repeat&&['KeyL','KeyB','KeyI','KeyQ','KeyC','KeyJ','KeyP'].includes(code)){carControl(code);return}
     if(code==='KeyR'&&!e.repeat&&['racing','finished','paused'].includes(state)){restartRace();return}
     if(code==='KeyF'&&!e.repeat){
@@ -6744,7 +8106,9 @@ function bindEvents() {
       case 'ArrowLeft': case 'KeyA': input.left = true; break;
       case 'ArrowRight': case 'KeyD': input.right = true; break;
       case 'ArrowUp': case 'KeyW': if (!e.repeat) pressGas(input); break;
-      case 'ArrowDown': case 'KeyS': input.brake = true; break;
+      case 'ArrowDown': input.brake = true; break;
+      case 'KeyT': input.pedal = true; break;
+      case 'KeyS': input.reverse = true; break;
       case 'Space': input.nitro = true; break;
       case 'KeyE': input.smoke = true; break;
     }
@@ -6754,7 +8118,9 @@ function bindEvents() {
       case 'ArrowLeft': case 'KeyA': input.left = false; break;
       case 'ArrowRight': case 'KeyD': input.right = false; break;
       case 'ArrowUp': case 'KeyW': input.gas = false; break;
-      case 'ArrowDown': case 'KeyS': input.brake = false; break;
+      case 'ArrowDown': input.brake = false; break;
+      case 'KeyT': input.pedal = false; break;
+      case 'KeyS': input.reverse = false; break;
       case 'Space': input.nitro = false; break;
       case 'KeyE': input.smoke = false; break;
     }
@@ -6886,7 +8252,7 @@ function bindEvents() {
 }
 
 function selectDelta(d) {
-  selectedIndex = (selectedIndex + d + CARS.length) % CARS.length;
+  selectedIndex = garage[(garage.indexOf(selectedIndex)+d+garage.length)%garage.length];
   selectedLivery = 0;
   updateMenuSelection(true);
 }
@@ -6901,7 +8267,7 @@ function updateModeUI() {
   });
   const lapSelect = $('#lapSelect');
   lapSelect.classList.toggle('hidden',freeMode||dragMode||highwayMode);
-  $('#freeFlow').classList.toggle('hidden',!freeMode);
+  $('#freeFlow').classList.toggle('hidden',!freeMode||taxiShift);
   $('#trafficSelect').classList.toggle('hidden',!highwayMode);
   $('#trafficBadge').textContent=gridEnabled()?'AI · '+$('#gridLevel').options[roster.level].text:freeMode?'自由驾驶':highwayMode?'3 次碰撞': '1V1 – 1V5';
   $('#dragDistance').classList.toggle('hidden',!dragMode);
@@ -6910,6 +8276,11 @@ function updateModeUI() {
   $('#lapBadge').textContent = freeMode ? '不限里程' : highwayMode ? '无限里程' : dragMode ? dragMeters + ' 米直线赛' : timeTrialMode ? '单圈计时' : frenzyMode ? '无限刷圈' : trackIsClimb() ? '冲顶' : selectedLaps + ' 圈决胜';
   const label = $('#startModeText');
   if (label) label.textContent = freeMode ? '自由驾驶 · 直接出发' : dragMode ? '1V1 · ' + dragMeters + ' M' : timeTrialMode ? '幽灵计时赛 · 单圈' : frenzyMode ? `1V${opponentCount} · ∞` : trackIsClimb() ? `1V${opponentCount} · SUMMIT` : `1V${opponentCount} · ${trackLapCount()} ${trackLapCount() === 1 ? 'LAP' : 'LAPS'}`;
+  if(taxiShift){
+    $('#topGp').textContent='NIGHT CITY';
+    $('#topTrack').textContent='城市路网';
+    lifeSummary();
+  }
   if(highwayMode){
     label.textContent='高速公路 · '+(flow>=3?'靠右行驶':'连续超车');
     $('#topGp').textContent='N7 EXPRESSWAY';
@@ -7000,18 +8371,7 @@ function shiftGear(dir) {
 }
 
 // Only move the specular highlight under an active desktop pointer.
-const glassPointer=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-document.addEventListener('pointermove',e=>{
-  if(!glassPointer.matches||state==='racing'||e.pointerType!=='mouse')return;
-  const target=e.target.closest('button:not(.lg-button,.livery,#colors button),select');
-  if(!target||target.disabled)return;
-  const bounds=target.getBoundingClientRect();
-  target.style.setProperty('--shine-x',Math.round(100*(e.clientX-bounds.left)/bounds.width)+'%');
-});
-document.addEventListener('pointerout',e=>{
-  const target=e.target.closest('button,select');
-  if(target&&(!(e.relatedTarget instanceof Node)||!target.contains(e.relatedTarget)))target.style.removeProperty('--shine-x');
-});
+
 function boot() {
   if(CARS.some(c=>['engine','gears','tire','brakes'].every(k=>setupFor(c)[k]===3)))driverStats.full=1;
   buildTrack();
@@ -7033,6 +8393,7 @@ function boot() {
 }
 
 boot();
+syncOrientation();
 })();
 </script>
 </body>

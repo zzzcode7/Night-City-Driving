@@ -1,5 +1,25 @@
 # 夜城驾驶更新日志
 
+## v3.0.0 · 夜城人生
+
+从一辆白色 Polo 开始，到中央广场接客，或顺路捎上几位去机场的乘客。只想兜风时，选「自由驾驶」就能关掉派单。
+
+- 新增 36 个地点、路口信号灯、城市车流和逐步导航，走错路会重新规划。
+- 新增网约车、顺风车、多人拼车和乘客上下车动画。
+- 新增二手车市场、车辆置换、维修、前车预警、AEB 和定速巡航。
+- 重做转弯视角，支持掉头和倒车。修复静止变道、行李架悬空等问题。
+- 手机默认远距跟车，网页版新增横屏提示。各平台统一为标准版。
+
+**按键调整：** `S` 改为倒车，刹车请用 `T` 或 `↓`。
+
+| 平台 | 下载 |
+| --- | --- |
+| Android 8.0 及以上 | [APK 安装包](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0.apk) |
+| Windows 64 位 | [完整便携版](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0-Win64.zip) |
+| 离线网页 | [HTML 单文件](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0.html) |
+
+升级前建议在设置中导出存档。Windows 版自带浏览器，请完整解压后运行 `NightCityDriving.exe`。
+
 ## v2.5.1 · 液态版与毛玻璃版
 
 两版的车型、地图、驾驶模式和存档格式一致。按文件名中的英文选择版本：

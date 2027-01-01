@@ -1,35 +1,35 @@
 # 夜城驾驶 · Night City Driving
 
-**v2.5.1** · 50 款车型 · 8 张地图 · 6 种驾驶模式
+**v3.0.0** · 50 款车型 · 8 张地图 · 新增夜城人生
 
 ![夜城驾驶车库](assets/garage.png)
 
-从一辆原厂 Polo 开始，改好动力和刹车，再带它去跑 400 米直线赛。也可以关闭车流，在夜色里慢慢熟悉路线。
+[下载 v3.0.0](https://github.com/zzzcode7/Night-City-Driving/releases/tag/v3.0.0) · [更新日志](CHANGELOG.md)
 
-[下载 v2.5.1](https://github.com/zzzcode7/Night-City-Driving/releases/tag/v2.5.1) · [更新日志](CHANGELOG.md)
+## v3.0.0 · 夜城人生
 
-## v2.5.1 · 液态版与毛玻璃版
+从一辆白色 Polo 开始，到中央广场接客，或顺路捎上几位去机场的乘客。只想兜风时，选「自由驾驶」就能关掉派单。
 
-两版的车型、地图、驾驶模式和存档格式一致。按文件名中的英文选择版本：
+- 新增 36 个地点、路口信号灯、城市车流和逐步导航，走错路会重新规划。
+- 新增网约车、顺风车、多人拼车和乘客上下车动画。
+- 新增二手车市场、车辆置换、维修、前车预警、AEB 和定速巡航。
+- 重做转弯视角，支持掉头和倒车。修复静止变道、行李架悬空等问题。
+- 手机默认远距跟车，网页版新增横屏提示。各平台统一为标准版。
 
-- **Frosted · 毛玻璃版（默认）**：用静态高光和半透明材质替代实时折射，适合手机和出现卡顿的电脑。
-- **Liquid · 液态版**：保留 Glisse 实时折射，适合喜欢动态玻璃效果的玩家。
+**按键调整：** `S` 改为倒车，刹车请用 `T` 或 `↓`。
 
-两版都缓存小地图路线坐标，精简远处道路绘制，并限制手机画布像素和车库帧率。驾驶帧率仍可在设置中选择。
+| 平台 | 下载 |
+| --- | --- |
+| Android 8.0 及以上 | [APK 安装包](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0.apk) |
+| Windows 64 位 | [完整便携版](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0-Win64.zip) |
+| 离线网页 | [HTML 单文件](https://github.com/zzzcode7/Night-City-Driving/releases/download/v3.0.0/NightCityDriving-3.0.0.html) |
 
-| 平台 | 毛玻璃版 | 液态版 |
-| --- | --- | --- |
-| Android | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.apk) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.apk) |
-| Windows 轻量版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Lite.exe) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Lite.exe) |
-| Windows 便携版 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted-Win64.zip) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid-Win64.zip) |
-| 离线网页 | [Frosted](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Frosted.html) | [Liquid](https://github.com/zzzcode7/Night-City-Driving/releases/download/v2.5.1/NightCityDriving-2.5.1-Liquid.html) |
-
-Android 两版使用相同包名和签名，安装另一版会覆盖当前版本，不能同时安装。切换前建议在设置中导出存档。Windows 便携版请完整解压后运行 NightCityDriving.exe。
+升级前建议在设置中导出存档。Windows 版自带浏览器，请完整解压后运行 `NightCityDriving.exe`。
 
 ## 开始驾驶
 
 - **网页**：下载 [index.html](index.html)，用浏览器打开。若已启用 GitHub Pages，可从仓库 About 的网站入口直接游玩。
-- **Windows 64 位**：从 Releases 下载 Win64.zip，完整解压后双击 NightCityDriving.exe，保留 Browser 文件夹。轻量版 Lite.exe 优先使用本机 Edge。
+- **Windows 64 位**：从 Releases 下载 Win64.zip，完整解压后双击 NightCityDriving.exe，保留 Browser 文件夹。
 - **Android 8.0 及以上**：从 Releases 下载 APK，安装后横屏游玩。
 
 第一次建议选「自由」→「无车流」。在车库点击「改装」预览车漆和轮毂，调整发动机、变速箱、轮胎和刹车。每项可升三级，按车型保存。想撤销改装，选择「恢复原厂」再保存。存档保存在当前设备和浏览器环境中，不跨平台同步。
@@ -55,7 +55,10 @@ Android 两版使用相同包名和签名，安装另一版会覆盖当前版本
 
 | 操作 | 键盘 |
 | --- | --- |
-| 油门 / 刹车 | W / S 或 ↑ / ↓ |
+| 油门 / 刹车 | W / T 或 ↑ / ↓ |
+| 倒车 | S |
+| 接单 / 拒单 | 1 / 2 |
+| 导航设置 | Shift + V |
 | 转向 | A / D 或 ← / → |
 | 氮气 / 尾气 | 空格 / E |
 | 手动降挡 / 升挡 | Z / X |
